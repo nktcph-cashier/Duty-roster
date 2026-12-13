@@ -222,8 +222,8 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .ticket{padding:15px 18px 17px;background:linear-gradient(115deg,#142861,#273fa1 61%,#655cd7);box-shadow:0 7px 16px -6px #2740a747}
 .ticket .top-art{position:absolute;top:0;right:0;width:50%;height:100%;z-index:-1;overflow:hidden;mask-image:linear-gradient(black 43%,transparent 69%)}
 .top-art>svg{width:100%;position:absolute;top:-7px;right:-8px}
-.card-header,.clock,.tom-head,.more,.more button,.tom-row,.legs b,.stops{display:flex;align-items:center}
-.card-header,.stops,.more,.tom-head{justify-content:space-between}
+.card-header,.clock,.more,.more button,.legs b,.stops{display:flex;align-items:center}
+.card-header,.stops,.more{justify-content:space-between}
 .card-date{font-size:12.5px;gap:6px}
 .clock{font:600 14px/1.2 Arial,sans-serif;letter-spacing:.45px;gap:7px;padding:6px 10px;border-radius:20px;background:#152555cf;border:1px solid #ffffff47;font-variant-numeric:tabular-nums}
 .clock:before{content:"";width:7px;height:7px;border-radius:50%;background:#69ffcc;box-shadow:0 0 6px #4cfbc5}
@@ -232,8 +232,8 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .staff-name{display:block;min-width:0;white-space:nowrap;line-height:1.4}
 .staff-name.wrap{white-space:normal}
 .staff-name .part{display:inline-block;max-width:100%;overflow-wrap:anywhere}
-.tom-row>div:nth-child(2){min-width:0;flex:1}
-.on-shift .staff-name{text-shadow:0 1px 3px #16347f44}
+
+
 .ticket.long-name .top-art{width:44%}
 .ticket.long-name .top-art>svg{top:2px;mask-image:linear-gradient(to right,transparent 40%,black 57%);-webkit-mask-image:linear-gradient(to right,transparent 40%,black 57%)}
 
@@ -264,15 +264,6 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 @keyframes ripple{from{transform:scale(.8);opacity:1}to{transform:scale(1.85);opacity:0}}
 @media(prefers-reduced-motion:reduce){.rail .cursor:after{animation:none}}
 .stops{font:600 14px/1.55 Arial,sans-serif;letter-spacing:.2px;font-variant-numeric:tabular-nums}
-.tom-head{margin:17px 0 8px}
-.tom-head h2{font-size:18px}
-.tom{width:100%;display:block;background:white;padding:1px 15px;border-radius:19px;border:1px solid #e1e7f9;box-shadow:0 3px 9px #2649b007}
-.tom-row{gap:10px;padding:12px 0}
-.tom-row+.tom-row{border-top:1px solid #e9edf8}
-.tom-row strong{font-size:17px;line-height:1.4;display:block;overflow-wrap:anywhere}
-.tom-row small{display:block;font-size:13px;margin-top:2px}
-.tom-row .pill{margin-left:auto;font-size:12px;padding:4px 9px}
-.tom-row .circle{border-radius:50%;width:37px;height:37px}
 .staff-choice{margin:18px 0 10px}
 .staff-choice label{font-size:18px}
 .staff-choice select{padding:6px 9px;min-width:0;max-width:54%}
@@ -285,41 +276,41 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .more small{font-size:12px}
 @media(max-width:365px){
  .ticket{padding:13px}.card-date{font-size:12px;gap:4px}.clock{font-size:13px;padding:6px 8px}
- .route{padding:9px}.legs b{font-size:13px}.tom{padding-inline:10px}
- .tom-row strong{font-size:15px}.tom-row{gap:7px}.mine-line{padding:10px 8px;gap:6px}
+ .route{padding:9px}.legs b{font-size:13px}
+ .mine-line{padding:10px 8px;gap:6px}
  .staff-choice label{font-size:16px}.staff-choice select{max-width:48%}
 }
-.tom-row{--glow:#38cdaa;--text:#056452}
-.tom-row:has(.am){--glow:#ffb62f;--text:#803900}
-.tom-row:has(.pm){--glow:#a87bff;--text:#482199}
-.tom-row .staff-name{font-size:19px;font-weight:900;color:var(--text);-webkit-text-stroke:.3px;text-shadow:0 0 4px color-mix(in srgb,var(--glow) 44%,transparent),0 0 11px color-mix(in srgb,var(--glow) 62%,transparent)}
-.next-heading{margin:18px 0 8px}
-.next-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
-.next-card{padding:0 14px;background:#fff;border-radius:18px;border:1px solid #e1e7f9;box-shadow:0 3px 9px #2649b007}
-.next-duty,.next-total,.next-total span{display:flex;align-items:center}
-.next-duty{gap:10px;width:100%;padding:11px 0 9px}
-.next-duty .date{display:grid;place-items:center;width:44px;min-height:49px;color:#3553bc;border-radius:12px;background:#edf2ff;padding:4px 0}
-.next-duty .date b{color:#345ae1}
-.next-person{flex:1;min-width:0}
-.next-person strong{font-size:17px}
-.next-person small{display:block;margin-top:3px}
-.next-total{justify-content:space-between;width:100%;border-top:1px solid #eef1f9;padding:7px 0}
-.next-total small,.next-total span{font-size:12px}
-.next-total span{font-weight:bold;color:#3156ca;gap:4px}
+.days-heading{margin:0 1px 5px}
+.days-heading button{gap:2px;font-size:13px;min-height:36px;margin:-6px 0}
+.days-ahead{display:grid;grid-template-columns:minmax(0,1fr);gap:11px;margin-top:16px}
+.roster-day{display:flex;align-items:center;gap:12px;width:100%;background:white;border:1px solid #dfe6f6;border-radius:18px;padding:9px 12px;box-shadow:0 2px 7px #10297506;text-align:left}
+.roster-day .date{border-radius:12px;display:grid;place-items:center;align-content:center;width:54px;min-height:52px;padding:3px 0;color:#415b9d;background:#eff3fd;font-size:12px;font-weight:600}
+.roster-day .date b{line-height:1.2;font-size:21px;color:#2c51bf}
+.roster-group:first-child .date{background:#335ad7;color:white}
+.roster-group:first-child .date b{color:white}
+.day-team{min-width:0;flex:1}
+.duty-weekday{font-size:17px;line-height:1.4;font-weight:700}
+.day-shift{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:6px;row-gap:1px;padding:0}
+.day-shift+.day-shift{margin-top:6px;border-top:1px solid #e9edf6;padding-top:9px}
+.day-shift .staff-name{font-size:17px;font-weight:700;grid-column:1/-1}
+.day-shift small{font-size:13px;font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:5px;color:#536486}
+.day-shift .pill{display:flex;align-items:center;justify-self:end;padding:3px 8px;line-height:1.55;gap:4px;border-radius:9px}
+.day-shift .pill.am{color:#8f5000}
+.day-shift .pill.other{max-width:112px;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:365px){
- .next-card{padding:0 10px}
- .next-duty{gap:7px}
- .next-duty .date{width:38px}
- .next-person small{font-size:12px}
- .next-duty .pill{padding:4px 6px;font-size:11px}
+ .roster-day{padding:9px;gap:9px}
+ .roster-day .date{width:49px}
+ .day-shift .staff-name{font-size:16px}
+ .day-shift .pill{font-size:11px;padding-inline:6px}
+ .day-shift small{font-size:12px}
 }
 .ticket{background:#154180;isolation:isolate;box-shadow:0 7px 17px -7px #0d418955}
 .landscape,.landscape:after{pointer-events:none;position:absolute;inset:0;z-index:-1;overflow:hidden}
 .landscape:after{content:"";z-index:1;background:linear-gradient(90deg,#051839d9,#081f4999 43%,#0c2b5a52 66%,transparent 83%),linear-gradient(0deg,#071e4780,transparent 56%)}
-.long-name .landscape:after{background:linear-gradient(90deg,#051839db,#081f4999 50%,#08193170 73%,transparent 85%)}
+.long-name .landscape:after{background:linear-gradient(90deg,#051839db,#081f4999 50%,#08193195 73%,transparent 93%)}
 .landscape svg{width:100%;height:100%}
 .ticket .route{margin-top:11px;background:#0a214582;border-color:#edfcff59;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
-.ticket .card-header,.ticket .on-shift{text-shadow:0 1px 4px #06163880}
+
 .clock{background:#102752aa}
 .open-day{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:1}
 .weather-ctl{display:flex;gap:6px;align-items:center;position:relative;z-index:2;margin-top:10px;color:white;background:#09255257;border:1px solid #effaff59;padding:5px 9px;border-radius:18px;font-weight:600;font-size:12px;min-height:32px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -360,6 +351,16 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .install-steps svg{display:inline-block;vertical-align:-4px;color:var(--teal)}
 .install-tip{font-size:13px;color:var(--sub);background:#8494bc14;border-radius:12px;padding:11px 13px}
 .install-back{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;color:var(--teal);font-weight:bold;margin-top:14px;min-height:42px}
+
+.safari-demo{margin:11px 0 9px -40px;border:1px solid #d7e3fb;border-radius:16px;background:linear-gradient(130deg,#eff6ff,#e1eaff);padding:10px 10px 12px;position:relative}
+.safari-demo .demo-label{font-size:11px;line-height:1.4;color:#546889}
+.safari-demo .pointer{display:block;color:#2450d6;margin:-10px auto 5px;position:relative}
+.safari-demo .mock-tools{display:flex;justify-content:space-around;align-items:center;height:50px;background:#fff;border-radius:13px;box-shadow:0 3px 9px #16346912;color:#47638d}
+.safari-demo .mock-tools svg{display:block;color:inherit}
+.safari-demo .mock-tools>span{width:40px;height:40px;border-radius:12px;background:#e5efff;box-shadow:inset 0 0 0 2px #2c5bed;display:grid;place-items:center;color:#1c54df}
+.safari-demo .mock-tools>svg:nth-child(2){opacity:.45}
+.safari-help{display:block;line-height:1.5;color:#516281}
+.safari-help b{color:#203d7b}
 </style>
 <main>
 <header><div class="logo"></div><div><h1>ตารางเวรการเงิน</h1><div class="sub">รพร.นครไทย<span class="sample"></span></div></div><button class="circle" aria-label="เมนู" onclick="menu()"></button></header>
@@ -503,7 +504,7 @@ function fitNames(){
   const width=node.clientWidth
   if(!width)continue
   const base=parseFloat(getComputedStyle(node).fontSize)
-  const minimum=node.closest('.tom-row,.next-duty')?14:node.closest('.name-line')?16:18
+  const minimum=node.closest('.day-shift')?14:node.closest('.name-line')?16:18
   const full=node.scrollWidth
   if(node.closest('.on-shift')&&node.lastElementChild?.getBoundingClientRect().right>ticket.getBoundingClientRect().left+ticket.clientWidth*.65)long=true
   if(full<=width)continue
@@ -650,54 +651,25 @@ function dutyCard(){
  <button type="button" class="weather-ctl" aria-label="สภาพอากาศและภาพพื้นหลัง" onclick="showWeather()"></button>
  ${timeline(d,shiftsToday)}</article>`
 }
-function tomorrowCard(){
- const d=step(today,1)
+function rosterDay(d,dayLabel){
  const team=entries(d).map(e=>{
   const [name,time,color,symbol]=meta(e.code)
-  return `<div class="tom-row"><div class="circle ${color}">${icon(symbol,22)}</div><div>${staffName(e.name)}<small>${time}</small></div><span class="pill ${color}">${esc(name)}</span></div>`
+  return `<span class="day-shift">${staffName(e.name)}<small>${time}</small><span class="pill ${color}">${icon(symbol,15)}${esc(name)}</span></span>`
  }).join('')
- return `<div class="tom-head"><h2>เวรพรุ่งนี้</h2><small>${dateText(d)}</small></div><button class="tom" onclick="dayDetails('${key(d)}')">${team||'<div class="empty">'+(rows(d).length?'ไม่มีเวรที่ระบุ':'ยังไม่มีตารางเวร')+'</div>'}</button>`
+ const date=`<time datetime="${key(d)}" class="date" aria-label="${dateText(d)}">${dayLabel}<b>${d.getDate()}</b>${fmt(d,{month:'short'})}</time>`
+ const empty=rows(d).length?'ไม่มีเวรที่ระบุ':'ยังไม่มีตารางเวร'
+ const calendarLink=dayLabel?`<button onclick="choose('${key(d)}',1)">ดูปฏิทิน ${icon('right',15)}</button>`:''
+ return `<section class="roster-group">
+ <div class="heading days-heading"><h2 class="duty-weekday">เวร${fmt(d,{weekday:'long'})}</h2>${calendarLink}</div>
+ <button class="roster-day" data-day="${key(d)}" onclick="dayDetails('${key(d)}')">${date}<span class="day-team">${team||'<small>'+empty+'</small>'}</span></button></section>`
 }
-// Follow the full roster for today's Bangkok date, independently of the date
-// being previewed above and the selection in the individual calendar.
-function nextDuties(){
- const team=new Map()
- for(const e of entries(today)){
-  if(e.name&&!team.has(e.name))team.set(e.name,{name:e.name,total:0,next:null})
- }
- if(!team.size)return ''
- let pending=team.size
- const currentMonth=month(today)
- const dates=Object.keys(data.months).filter(m=>/^\d{4}-\d{2}$/.test(m)&&m>=currentMonth).sort()
- for(const m of dates){
-  if(!pending&&m!==currentMonth)break
-  for(let d=new Date(m+'-01T12:00:00');month(d)===m;d=step(d,1)){
-   for(const e of entries(d)){
-    const member=team.get(e.name)
-    if(!member)continue
-    if(m===currentMonth)member.total+=e.count
-    if(d>today&&!member.next){
-     member.next={day:d,code:e.code}
-     pending--
-    }
-   }
-   if(!pending&&m!==currentMonth)break
-  }
- }
- const cards=Array.from(team.values(),({name,total,next})=>{
-  const d=next?.day
-  const [label,time,color]=next?meta(next.code):['','','']
-  const date=d?`<span class="date"><b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span>`:`<span class="date">${icon('cal',21)}</span>`
-  const when=d?fmt(d,d.getFullYear()===today.getFullYear()?{weekday:'short'}:{year:'numeric'}):''
-  const detail=d?[when,time].filter(Boolean).join(' · '):'ยังไม่มีข้อมูลเวรถัดไป'
-  const badge=d?`<span class="pill ${color}">${esc(label)}</span>`:''
-  const body=`${date}<div class="next-person">${staffName(name)}<small>${detail}</small></div>${badge}`
-  return `<div class="next-card">${d?`<button class="next-duty" onclick="dayDetails('${key(d)}')">${body}</button>`:`<div class="next-duty">${body}</div>`}<button class="next-total"><small>เดือนนี้ ${total} เวร · ${total*8} ชั่วโมง</small><span>ดูรายเดือน ${icon('right',14)}</span></button></div>`
- }).join('')
- return `<div class="heading next-heading"><h2>เวรถัดไป</h2><small>ของผู้ขึ้นเวรวันนี้</small></div><div class="next-list">${cards}</div>`
+function threeDays(){
+ const dates=[1,2,3].map(n=>step(today,n))
+ const days=dates.map((d,i)=>rosterDay(d,i===0?'พรุ่งนี้':'')).join('')
+ return `<div class="days-ahead">${days}</div>`
 }
 function home(){
- return dutyCard()+tomorrowCard()+nextDuties()
+ return dutyCard()+threeDays()
 }
 function agenda(){
  const start=step(selected,-selected.getDay()), end=step(start,6)
@@ -813,12 +785,25 @@ function showReadyInstall(){
   syncInstallButton()
  }
 }
+function safariToolbar(){
+ return `<div class="safari-demo" role="img" aria-label="ตัวอย่างแถบ Safari ปุ่มแชร์เป็นรูปสี่เหลี่ยมมีลูกศรชี้ขึ้น อยู่ตรงกลางในภาพนี้">
+ <div class="demo-label">ตัวอย่าง Safari</div>
+ <svg class="pointer" width="28" height="27" viewBox="0 0 28 27" aria-hidden="true"><path fill="currentColor" d="M11 1h6v13h7L14 26 4 14h7Z"/></svg>
+ <div class="mock-tools" aria-hidden="true">
+ ${icon('left',24)}${icon('right',24)}<span>${icon('share',24)}</span>
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 6Q7 3 2 5v15q5-2 10 1 5-3 10-1V5q-5-2-10 1v15"/></svg>
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="3" width="13" height="13" rx="3"/><path d="M6 8a3 3 0 0 0-3 3v7q0 3 3 3h7q3 0 3-3"/></svg>
+ </div></div>`
+}
 function installGuide(platform,notice=''){
  const ios=platform==='ios'
  const steps=ios
- ?[`เปิดหน้าตารางเวรใน <b>Safari</b>`,`แตะปุ่ม <b>แชร์</b> ${icon('share',20)} ถ้าไม่เห็น ให้แตะปุ่มเพิ่มเติมก่อน`,`เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> ${icon('plusSquare',18)}`,`ถ้ามีตัวเลือก <b>เปิดเป็นเว็บแอป</b> ให้เปิดไว้ แล้วแตะ <b>เพิ่ม</b>`]
+ ?[`เปิดเว็บใน <b>Safari</b> แล้วแตะ <b>แชร์</b> ${icon('share',19)}
+ ${safariToolbar()}<small class="safari-help">ถ้าไม่เห็นปุ่มแชร์ ให้แตะ <b>•••</b> แล้วเลือก <b>แชร์</b></small>`,
+ `เลื่อนลงแล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b> ${icon('plusSquare',18)}`,
+ `ถ้ามีตัวเลือก <b>เปิดเป็นเว็บแอป</b> ให้เปิดไว้ แล้วแตะ <b>เพิ่ม</b>`]
  :[`เปิดหน้าตารางเวรใน <b>Chrome</b>`,`แตะเมนู <b>⋮</b> มุมขวาบนของ Chrome`,`เลือก <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b>`,`แตะ <b>ติดตั้ง</b> หรือ <b>สร้างทางลัด</b> แล้วทำตามคำแนะนำบนหน้าจอ`]
- const note=demo?(ios?'หน้านี้เป็นตัวอย่าง ให้เปิดเว็บจริงใน Safari แล้วเพิ่มผ่านเมนูแชร์':'หน้านี้เป็นตัวอย่าง บนเว็บจริง หาก Chrome รองรับ ให้แตะ “ติดตั้งตารางเวร” แล้วยืนยันบนเครื่อง'):ios?'ถ้าไม่พบเมนูเพิ่มไปยังหน้าจอโฮม ให้เลื่อนลงในเมนูแชร์แล้วเลือกแก้ไขการทำงาน':'ถ้าเปิดจาก LINE ให้เลือกเปิดใน Chrome ก่อน'
+ const note=demo?(ios?'ภาพนี้เป็นตัวอย่าง ให้ใช้ปุ่มแชร์ของ Safari บนเว็บตารางเวรจริง':'หน้านี้เป็นตัวอย่าง บนเว็บจริง หาก Chrome รองรับ ให้แตะ “ติดตั้งตารางเวร” แล้วยืนยันบนเครื่อง'):ios?'ถ้าไม่พบเมนูเพิ่มไปยังหน้าจอโฮม ให้เลื่อนลงในเมนูแชร์แล้วเลือกแก้ไขการทำงาน':'ถ้าเปิดจาก LINE ให้เลือกเปิดใน Chrome ก่อน'
  show('ติดตั้งตารางเวร',`<div id="install-guide">
  <div class="platforms" role="group" aria-label="เลือกอุปกรณ์">
  <button aria-pressed="${ios}" onclick="installGuide('ios')">iPhone / iPad</button>
@@ -925,10 +910,6 @@ function render(){
  $('nav').innerHTML=(design===4?['ปฏิทิน','สัปดาห์','เวรรายคน']:['หน้าหลัก','ปฏิทิน','เวรรายคน']).map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon((design===4?['cal','logo','user']:['home','cal','user'])[i])}</span>${s}</button>`).join('')
  if(!data)return
  if(tab===0&&design===2){view.innerHTML=home()
-  view.querySelectorAll('.next-card').forEach(card=>{
-   const name=card.querySelector('.staff-name').textContent
-   card.querySelector('.next-total').onclick=()=>{person=name;choose(key(today),2)}
-  })
   fitNames();updateClock(Date.now());refreshArt();return}
  if((tab===0&&design===3)||(tab===1&&design===4)){view.innerHTML=agenda();return}
  if(tab===0&&design===4){view.innerHTML=nightCalendar();return}
