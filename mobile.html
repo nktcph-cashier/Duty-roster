@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f8fb">
+<title>ตารางเวรการเงิน • รพร.นครไทย</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172f42;--sub:#5d7286;--teal:#007e76;--line:#e6edf1}
+body{margin:0;background:#e3edf0;color:var(--ink);font:15px/1.55 Arial,"Noto Sans Thai",Tahoma,sans-serif}
+button,a,select{color:inherit;font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a{border:none;background:none;padding:0;text-align:inherit;text-decoration:none}
+button:active,a:active{opacity:.65}
+button:focus-visible,a:focus-visible{outline:3px solid #eaaa43}
+svg{display:block;flex-shrink:0}
+main,nav{width:min(100%,490px);margin:auto}
+main{background:linear-gradient(#e3f7f3,#f5f8fb 260px);min-height:100dvh;padding:calc(19px + env(safe-area-inset-top)) 18px calc(100px + env(safe-area-inset-bottom));box-shadow:0 0 55px #173c4612}
+header,.flex,.bar,.row,.heading,.line,.tag,.circle,.pill,nav,summary{display:flex;align-items:center}
+header,.flex,.line{gap:10px}
+h1,h2,p,h3{margin:0}
+h1{font-size:21px;line-height:1.4;letter-spacing:-.45px}
+h2{font-size:18px}
+small,.sub{font-size:13px;color:var(--sub)}
+.logo,.circle{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;flex:none}
+.logo{background:linear-gradient(145deg,#13b69e,#007a78);color:white;box-shadow:0 4px 9px #06766922}
+header button{margin-left:auto;background:#ffffffb8!important;border-radius:50%!important}
+.bar,.heading{justify-content:space-between;margin:21px 0 10px;gap:4px}
+.bar button,.heading button{display:flex;align-items:center;gap:5px;min-height:36px;justify-content:center}
+.bar button:first-child{font-weight:bold;font-size:18px}
+.bar .flex{gap:4px}
+.bar .flex button{min-width:35px}
+.today{color:var(--teal);border:1px solid #b3ded7;border-radius:11px;background:#ffffff9c;padding:0 12px;font-size:14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.day{display:grid;justify-items:center;align-content:center;gap:1px;height:73px;border-radius:16px;color:var(--sub);font-size:13px}
+.day b{color:var(--ink);font-size:18px}
+.day[aria-current]{background:linear-gradient(150deg,#0ca994,#007973);box-shadow:0 5px 11px #00877931}
+.day[aria-current],.day[aria-current] b{color:white}
+.day.now:not([aria-current]){box-shadow:inset 0 0 0 1px #13ac96}
+.dot{border-radius:50%;width:5px;height:5px;background:#1fbaa4;display:inline-block}
+.dot.blank{visibility:hidden}
+.day[aria-current] .dot{background:white}
+.box{border-radius:21px;background:#fff;overflow:hidden;box-shadow:0 4px 16px #24445909,0 1px 2px #24445908;border:1px solid #e8eef2}
+.hero{margin-top:18px}
+.banner{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(110deg,#006d6d,#02978b 52%,#56cec0);color:#fff;padding:18px 19px 20px}
+.banner svg{position:absolute;right:0;bottom:0;z-index:-1;width:50%;max-height:100%}
+.banner h2{font-size:23px;margin-bottom:2px}
+.banner p{color:#e3fffc;font-size:14px}
+.row{padding:17px 0;gap:11px;width:calc(100% - 34px);margin:auto;min-height:79px}
+.row+.row{border-top:1px solid var(--line)}
+.row .circle{width:42px;height:42px}
+.row .detail{display:grid;gap:2px;min-width:0}
+.row strong{font-size:16px}
+.row .who{margin-left:auto;text-align:right;font-size:15px;font-weight:bold;max-width:47%;overflow-wrap:anywhere}
+.am{background:#fff3d9;color:#ae6100}
+.pm{background:#edeaff;color:#6747bd}
+.both{background:#def7f0;color:#007769}
+.other{background:#edf2f5;color:#54677d}
+.am svg{color:#ed9600}.pm svg{color:#8356dc}
+.heading{margin:19px 0 9px}
+.heading button,.link{color:var(--teal);font-size:14px;font-weight:bold}
+.date{width:44px;text-align:center;flex:none;font-size:12px;color:var(--sub);line-height:1.35}
+.date b{display:block;color:var(--ink);font-size:19px}
+.list .row{gap:12px;padding:13px 0;min-height:76px}
+.list .detail{border-left:1px solid var(--line);padding-left:14px;flex:1;overflow-wrap:anywhere}
+.pill{font-size:12px;font-weight:bold;padding:4px 10px;border-radius:10px;gap:5px;white-space:nowrap}
+.arrow{color:#94a5b5}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;box-shadow:0 -2px 18px #24385009;border-top:1px solid var(--line);padding:9px 0 calc(10px + env(safe-area-inset-bottom));z-index:2}
+nav button{display:grid;justify-items:center;gap:4px;font-size:12px;color:#718293;flex:1}
+nav button.active{color:var(--teal);font-weight:bold}
+nav span{display:grid;place-items:center;height:32px;width:59px;border-radius:20px}
+.active span{background:#d9f6ef}
+dialog{border:0;padding:21px;width:min(92%,448px);border-radius:24px;color:var(--ink);max-height:83dvh}
+dialog::backdrop{background:#0c263c66}
+dialog .heading{margin-top:0}
+dialog .row{width:100%}
+select,.select{width:100%;border:1px solid #cbdfe1;border-radius:13px;background:white;padding:12px;margin:6px 0}
+.month{padding:12px 8px;text-align:center;gap:2px}
+.month .day{height:46px;border-radius:12px}
+.month b{font-size:16px}
+.empty,.note{padding:18px;text-align:center;color:var(--sub);font-size:14px}
+.note{font-size:13px;padding:9px;background:#fff5de;color:#885510}
+.stats{display:flex;margin:14px 0;padding:16px 0}
+.stats div{flex:1;text-align:center}.stats div+div{border-left:1px solid var(--line)}
+.stats b{display:block;font-size:21px;color:var(--teal)}
+#status{color:#845019;font-size:13px;text-align:center}
+#status:not(:empty){margin-top:12px}
+.sample{color:#627986;font-size:11px;font-weight:normal;margin-left:7px}
+@media(max-width:370px){
+main{padding-inline:12px}.row,.list .row{gap:7px;width:calc(100% - 24px)}.row .circle{width:35px;height:35px}.row strong,.row .who{font-size:14px}.list .detail{padding-left:9px}.bar button:first-child{font-size:16px}.bar .flex{gap:0}.banner p{font-size:12px}.banner{padding-left:14px}.pill{padding:4px 7px}.grid{gap:1px}h1{font-size:19px}
+}
+</style>
+<main>
+<header><div class="logo"></div><div><h1>ตารางเวรการเงิน</h1><div class="sub">รพร.นครไทย<span class="sample"></span></div></div><button class="circle" aria-label="เมนู" onclick="menu()"></button></header>
+<div id="status" role="status"></div>
+<section id="view"></section>
+</main>
+<nav aria-label="เมนูหลัก"></nav>
+<dialog aria-labelledby="title"><div class="heading"><h2 id="title"></h2><button class="circle" aria-label="ปิด" onclick="modal.close()"></button></div><div id="content"></div></dialog>
+<template id="art">
+<svg viewBox="0 0 190 108" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="wall" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b8e7e9"/></linearGradient>
+<linearGradient id="hill"><stop stop-color="#14ab97" stop-opacity="0"/><stop offset="1" stop-color="#87dfbf"/></linearGradient>
+<pattern id="glass" width="12" height="13" patternUnits="userSpaceOnUse"><rect width="8" height="9" rx="1" fill="#50a9b9"/><path d="M0 0h8L0 6" fill="#80ccda"/></pattern>
+<g id="tree"><ellipse cy="-16" rx="8" ry="15" fill="#39b49a"/><path stroke="#077e76" stroke-width="2" d="M0 2v-22m0 12 5-7m-5 2-4-5"/></g>
+</defs>
+<circle cx="139" cy="58" r="55" fill="#cbfff5" opacity=".15"/>
+<circle cx="145" cy="34" r="19" fill="#ffde87"/>
+<path fill="#d2fffa" opacity=".7" d="M19 40q1-6 8-6a10 10 0 0 1 19-1q10-2 12 7zm120 2q3-6 10-6a12 12 0 0 1 22 0q10-2 12 6z"/>
+<path d="M0 86Q45 53 80 75T155 67Q177 50 190 54V108H0Z" fill="url(#hill)"/>
+<path d="M55 22q4-1 6 3 2-5 6-4m-27-6q3-1 5 2 2-4 5-3" stroke="#006963" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<path fill="#85d1d1" d="M61 55h103v46H61z"/>
+<path fill="url(#wall)" d="M42 55h111v46H42z"/>
+<path fill="url(#glass)" d="M48 61h101v33H48z"/>
+<path fill="#007a81" d="M39 51h127v5H39z"/>
+<path fill="#89ced2" d="M85 29h46v72H85z"/>
+<rect x="76" y="28" width="44" height="74" fill="url(#wall)"/>
+<rect x="73" y="25" width="60" height="5" rx="1" fill="#00767f"/>
+<path d="M95 34h6v6h6v6h-6v6h-6v-6h-6v-6h6z" fill="#ff7061"/>
+<path fill="url(#glass)" d="M84 54h29v21H84z"/>
+<path fill="#298d9c" d="M87 81h22v20H87z"/><path stroke="white" d="M98 81v20"/>
+<rect x="80" y="77" width="36" height="5" rx="1" fill="#009592"/>
+<use href="#tree" transform="translate(40 102) scale(1.3)"/><use href="#tree" transform="translate(163 103) scale(1.55)"/><use href="#tree" transform="translate(182 104)"/>
+<path fill="#007b70" d="M4 108q12-9 22-8a13 13 0 0 1 23-8q7-6 16 2 10-2 14 8h40q4-12 15-10 10-12 21 2 10-4 13 2 12-14 24-8v20z"/>
+<path d="M88 101h20l12 7H75z" fill="#a8dad4"/>
+</svg>
+</template>
+<script>
+const icons={
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h1m3 0h1m3 0h.2M8 17h1m3 0h1"/>',
+ logo:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/>',
+ menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
+ left:'<path d="m15 6-6 6 6 6"/>',right:'<path d="m9 6 6 6-6 6"/>',down:'<path d="m6 9 6 6 6-6"/>',
+ sun:'<circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/>',
+ sunset:'<path d="M2 17h20M5 21h14M6 17a6 6 0 0 1 12 0m-16-6 2 1m16 0 2-1M12 2v6M9 5l3 3 3-3"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2"/>',
+ close:'<path d="m6 6 12 12M6 18 18 6"/>',
+ home:'<path d="M3 10 12 3l9 7v9q0 2-2 2h-5v-7h-4v7H5q-2 0-2-2z"/>',
+ web:'<rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3m-4 0h8"/>'
+}
+const icon=(n,w=22)=>'<svg aria-hidden="true" width="'+w+'" height="'+w+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'
+const $=s=>document.querySelector(s), modal=$('dialog'), view=$('#view')
+$('.logo').innerHTML=icon('logo',27)
+$('header button').innerHTML=icon('menu')
+$('dialog button').innerHTML=icon('close')
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
+const pad=n=>String(n).padStart(2,'0')
+const month=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)
+const key=d=>month(d)+'-'+pad(d.getDate())
+const step=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n,12)
+const first=(d,n=0)=>new Date(d.getFullYear(),d.getMonth()+n,1,12)
+const fmt=(d,options)=>d.toLocaleDateString('th-TH',options)
+const dateText=d=>fmt(d,{weekday:'long',day:'numeric',month:'short',year:'numeric'})
+const weekdays=['อา','จ','อ','พ','พฤ','ศ','ส']
+const now=()=>new Date(new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'})+'T12:00:00')
+let today=now(), selected=today, tab=0, person='',data
+const deployed=location.origin==='https://nktcph-cashier.github.io' && location.pathname.startsWith('/Duty-roster/')
+const full=deployed?'./index.html?desktop=1':'https://nktcph-cashier.github.io/Duty-roster/?desktop=1'
+const demo=!deployed
+if(deployed)document.querySelector('.sample').remove()
+const shifts={
+ 'ช':['เวรเช้า','08:30 – 16:30','am','sun'],
+ 'บ':['เวรบ่าย','16:30 – 00:30','pm','sunset'],
+ 'ช/บ':['เช้า + บ่าย','08:30 – 00:30','both','logo']
+}
+const meta=t=>Object.hasOwn(shifts,t)?shifts[t]:[t,'','other','cal']
+function example(){
+ const db={types:['ช','บ','ช/บ','OFF','ลา'].map((name,i)=>({name,id:String(i),n:[1,1,2,0,0][i]})),months:{}}
+ for(let j=-2;j<=2;j++){
+  const base=first(today,j)
+  const rows=db.months[month(base)]=['กานดา ใจดี','นภัสสร สุขใจ','วิภา แสงทอง','ชลธิชา มีสุข','อรทัย พูนผล'].map(name=>({name,days:{}}))
+  for(let d=base;month(d)===month(base);d=step(d,1)){
+   const n=Math.round((d-today)/86400000),i=(n+100)%5
+   if(n===0 || d.getDay()===0){rows[i].days[d.getDate()]='0';rows[(i+1)%5].days[d.getDate()]='1'}
+   else rows[(i+1)%5].days[d.getDate()]=d.getDay()===6||n===3?'2':n===2?'0':'1'
+  }
+ }
+ return db
+}
+const holiday2026={'01-01':'วันขึ้นปีใหม่','01-02':'วันหยุดพิเศษ','03-03':'วันมาฆบูชา','04-06':'วันจักรี','04-13':'วันสงกรานต์','04-14':'วันสงกรานต์','04-15':'วันสงกรานต์','05-04':'วันฉัตรมงคล','05-13':'วันพืชมงคล','05-31':'วันวิสาขบูชา','06-01':'ชดเชยวันวิสาขบูชา','06-03':'วันเฉลิมพระชนมพรรษาพระบรมราชินี','07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว','07-29':'วันอาสาฬหบูชา','07-30':'วันเข้าพรรษา','08-12':'วันแม่แห่งชาติ','10-13':'วันนวมินทรมหาราช','10-23':'วันปิยมหาราช','12-05':'วันชาติและวันพ่อแห่งชาติ','12-07':'ชดเชยวันชาติและวันพ่อแห่งชาติ','12-10':'วันรัฐธรรมนูญ','12-16':'วันหยุดราชการกรณีพิเศษ','12-31':'วันสิ้นปี'};
+const rows=d=>data.months[month(d)]||[]
+function entries(d,individual=false){
+ return rows(d).flatMap(p=>{
+  if(individual&&p.name!==person)return []
+  const id=p.days?.[d.getDate()]
+  const type=data.types.find(t=>t.id===id)
+  if(id==null||!type)return []
+  const code=String(type.name).trim(),count=Number(type.n)||0
+  return (individual||count>0||Object.hasOwn(shifts,code))?[{name:p.name,code,count}]:[]
+ }).sort((a,b)=>['ช','ช/บ','บ'].indexOf(a.code)-['ช','ช/บ','บ'].indexOf(b.code))
+}
+function show(title,content){
+ $('#title').textContent=title
+ $('#content').innerHTML=content
+ modal.showModal()
+}
+function menu(){
+ show('ตารางเวรการเงิน',`<p>งานการเงินและบัญชี</p><p class="sub">โรงพยาบาลสมเด็จพระยุพราชนครไทย</p><a class="row" href="${full}">${icon('web')} เปิดเว็บเต็ม ${icon('right',17)}</a><div class="row sub">${demo?'กำลังแสดงข้อมูลตัวอย่าง ชื่อและเวรเป็นข้อมูลสมมติ':'หน้ามือถือสำหรับดูเวรเท่านั้น'}<br>เวรบ่ายสิ้นสุดเวลา 00:30 น. ของวันถัดไป</div>`)
+}
+function move(n){
+ selected=tab===0?step(selected,n*7):first(selected,n)
+ render()
+}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function choose(k,t=tab){
+ selected=new Date(k+'T12:00:00');modal.close();go(t)
+}
+function bar(){
+ return `<div class="bar"><button onclick="pick()">${fmt(selected,{month:'long',year:'numeric'})}${icon('down',17)}</button><div class="flex"><button class="today" onclick="choose('${key(today)}')">วันนี้</button><button aria-label="ก่อนหน้า" onclick="move(-1)">${icon('left',20)}</button><button aria-label="ถัดไป" onclick="move(1)">${icon('right',20)}</button></div></div>`
+}
+function pick(){
+ const months=[...new Set([...Object.keys(data.months),month(today),month(selected)])].filter(m=>/^\d{4}-\d{2}$/.test(m)).sort()
+ show('เลือกเดือน',months.map(m=>`<button class="row" onclick="choose('${m}-01')">${fmt(new Date(m+'-01T12:00:00'),{month:'long',year:'numeric'})}${month(selected)===m?' ✓':''}</button>`).join(''))
+}
+function day(d,week){
+ return `<button class="day ${key(d)===key(today)?'now':''}" ${key(d)===key(selected)?'aria-current="date"':''} onclick="choose('${key(d)}')" aria-label="${dateText(d)}">${week?weekdays[d.getDay()]:''}<b>${d.getDate()}</b><i class="dot ${entries(d).length?'':'blank'}"></i></button>`
+}
+function calendar(){
+ const start=first(selected)
+ let html=weekdays.map(w=>'<small>'+w+'</small>').join('')+'<div></div>'.repeat(start.getDay())
+ for(let d=start;month(d)===month(start);d=step(d,1))html+=day(d,false)
+ return '<div class="grid month box">'+html+'</div>'
+}
+function hero(){
+ const d=selected, k=key(d), all=entries(d)
+ const holiday=data.holidays?.[k]??(k.startsWith('2026-')?holiday2026[k.slice(5)]:null)??data.importedHolidays?.[k]??data.syncedHolidays?.[k]
+ const codes=[...new Set(all.flatMap(e=>e.code==='ช/บ'?['ช','บ']:[e.code]))]
+ let content=codes.map(c=>{
+  const [title,time,color,symbol]=meta(c)
+  const names=all.filter(e=>e.code===c||(e.code==='ช/บ'&&['ช','บ'].includes(c))).map(e=>esc(e.name)).join('<br>')
+  return `<div class="row"><div class="circle ${color}">${icon(symbol,24)}</div><div class="detail"><strong>${esc(title)}</strong><small>${time}</small></div><div class="who">${names}</div></div>`
+ }).join('')
+ if(!content)content='<p class="empty">'+(rows(d).length?'ไม่มีเวรที่ระบุในวันนี้':'ยังไม่มีตารางเวรเดือนนี้')+'</p>'
+ return `<article class="box hero"><div class="banner">${$('#art').innerHTML}<h2>${key(today)===k?'เวรวันนี้':'เวรประจำวัน'}</h2><p>${dateText(d)}</p></div>${holiday?'<p class="note">'+esc(holiday)+'</p>':''}${content}</article>`
+}
+function item(d,e){
+ const [label,time,color,symbol]=meta(e.code)
+ return `<button class="row" onclick="choose('${key(d)}',0)"><span class="date"><b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span><span class="detail"><strong>${tab===2?fmt(d,{weekday:'long'}):esc(e.name)}</strong><small>${time||'ไม่มีเวร'}</small></span><span class="pill ${color}">${icon(symbol,16)}${esc(label)}</span><span class="arrow">${icon('right',16)}</span></button>`
+}
+function upcoming(){
+ let result=[]
+ for(let n=1;n<=31&&result.length<4;n++){
+  const d=step(selected,n)
+  result.push(...entries(d).map(e=>item(d,e)))
+ }
+ return `<div class="heading"><h2>เวรถัดไป</h2><button onclick="go(1)">ดูปฏิทิน ${icon('right',16)}</button></div><div class="box list">${result.join('')||'<p class="empty">ยังไม่มีข้อมูลเวรใน 31 วันถัดไป</p>'}</div>`
+}
+function individual(){
+ const people=rows(selected)
+ if(!people.length)return '<div class="empty">ยังไม่มีตารางเวรเดือนนี้</div>'
+ if(!people.some(p=>p.name===person))person=people[0].name
+ let total=0,days=0,html=''
+ for(let d=first(selected);month(d)===month(selected);d=step(d,1)){
+  for(const e of entries(d,true)){
+   total+=e.count
+   if(e.count>0)days++
+   html+=item(d,e)
+  }
+ }
+ return `<label for="staff" class="sub">เลือกเจ้าหน้าที่</label><select id="staff" onchange="person=this.value;render()">${people.map(p=>`<option value="${esc(p.name)}" ${p.name===person?'selected':''}>${esc(p.name)}</option>`).join('')}</select><div class="box stats"><div><b>${days}</b>วันขึ้นเวร</div><div><b>${total}</b>เวร</div><div><b>${total*8}</b>ชั่วโมง</div></div><div class="box list">${html||'<p class="empty">ไม่มีรายการในเดือนนี้</p>'}</div>`
+}
+function render(){
+ $('nav').innerHTML=['หน้าหลัก','ปฏิทิน','เวรรายคน'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon(['home','cal','user'][i])}</span>${s}</button>`).join('')
+ if(!data)return
+ const week='<div class="grid">'+Array.from({length:7},(_,i)=>day(step(selected,i-selected.getDay()),true)).join('')+'</div>'
+ view.innerHTML=bar()+(tab===2?individual():(tab===1?calendar():week)+hero()+(tab===0?upcoming():''))
+}
+function fail(){
+ data=null
+ view.innerHTML='<div class="empty">โหลดตารางเวรไม่สำเร็จ<br><button class="link" onclick="location.reload()">ลองอีกครั้ง</button></div>'
+ $('#status').textContent=''
+}
+function loadScript(src){
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script')
+  script.src=src;script.onload=resolve;script.onerror=reject
+  document.head.append(script)
+ })
+}
+async function connect(){
+ $('#status').textContent='กำลังโหลดตารางเวร…'
+ const timeout=setTimeout(()=>{if(!data)fail()},18000)
+ try{
+const cfg={apiKey:'AIzaSyBQ9iR9isHkzoZdYZp7F03ta7YnRcG2nRI',authDomain:'duty-roster-f0cce.firebaseapp.com',databaseURL:'https://duty-roster-f0cce-default-rtdb.asia-southeast1.firebasedatabase.app',projectId:'duty-roster-f0cce',storageBucket:'duty-roster-f0cce.firebasestorage.app',messagingSenderId:'736790070758',appId:'1:736790070758:web:e31e93befae2dae9dfc227'};
+function decode(v){if(!v||!Number.isInteger(v.rev)||v.rev<1||typeof v.payload!=='string')throw Error('รูปแบบข้อมูล Cloud ไม่ถูกต้อง');let x=JSON.parse(v.payload);if(!Array.isArray(x.types)||!x.months||!Object.values(x.months).every(r=>Array.isArray(r)&&r.every(p=>typeof p.name==='string'&&Number.isFinite(p.rate)&&p.days)))throw Error('ข้อมูลตารางไม่ถูกต้อง');return x;}
+  for(const part of ['app','auth','database'])await loadScript('https://www.gstatic.com/firebasejs/13.4.0/firebase-'+part+'-compat.js')
+  firebase.initializeApp(cfg)
+  const auth=firebase.auth()
+  const user=await new Promise((resolve,reject)=>{
+   const stop=auth.onAuthStateChanged(u=>{stop();resolve(u)},reject)
+  })
+  if(!user)await auth.signInAnonymously()
+  const db=firebase.database()
+  let online=false
+  function update(){if(data)$('#status').textContent=online?'':'ออฟไลน์ • ข้อมูลอาจไม่เป็นปัจจุบัน'}
+  db.ref('.info/connected').on('value',s=>{online=!!s.val();update()})
+  db.ref('financeRoster/v1').on('value',s=>{
+   clearTimeout(timeout)
+   try{data=decode(s.val());update();render()}catch{fail()}
+  },fail)
+ }catch{clearTimeout(timeout);fail()}
+}
+if(demo){$('.sample').textContent='• ข้อมูลตัวอย่าง';data=example()}else connect()
+render()
+setInterval(()=>{
+ const d=now()
+ if(key(d)!==key(today)){
+  if(key(selected)===key(today))selected=d
+  today=d;render()
+ }
+},30000)
+</script>
+</html>
