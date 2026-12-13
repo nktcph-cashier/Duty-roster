@@ -1,0 +1,31 @@
+{
+  "id": "./mobile.html",
+  "start_url": "./mobile.html",
+  "scope": "./",
+  "name": "ตารางเวรการเงิน รพร.นครไทย",
+  "short_name": "ตารางเวร",
+  "lang": "th",
+  "display": "standalone",
+  "background_color": "#f5f8fb",
+  "theme_color": "#e5edff",
+  "icons": [
+    {
+      "src": "icons/app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
