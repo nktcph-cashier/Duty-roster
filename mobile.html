@@ -198,7 +198,7 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .ticket{padding:18px 20px;display:block}
 .ticket>svg{width:min(48%,198px);right:-2%}
 .on-shift{margin-top:13px}
-.on-shift strong{display:block;max-width:72%;font-size:clamp(23px,6.6vw,28px);line-height:1.38;overflow-wrap:anywhere;letter-spacing:-.25px}
+.on-shift strong{display:block;font-size:clamp(23px,6.6vw,28px);line-height:1.38;overflow-wrap:anywhere;letter-spacing:-.25px}
 .on-shift+.on-shift{padding-top:13px;position:relative}
 .on-shift+.on-shift:before{content:'';position:absolute;top:0;width:68%;height:1px;background:#ffffff38}
 .shift-line{font-size:14px;margin-top:4px;flex-wrap:wrap;row-gap:0}
@@ -210,7 +210,7 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .hero .banner p{font-size:13px}
 .hero .row .who{font-size:18px}
 .hero .row .detail strong{font-size:14px}
-@media(max-width:360px){.ticket{padding:16px}.shift-line{font-size:13px;gap:5px}.ticket>svg{width:43%}.hero .row .who{font-size:16px}.on-shift strong{max-width:74%}}
+@media(max-width:360px){.ticket{padding:16px}.shift-line{font-size:13px;gap:5px}.ticket>svg{width:43%}.hero .row .who{font-size:16px}}
 .ticket{padding:15px 18px 17px;background:linear-gradient(115deg,#142861,#273fa1 61%,#655cd7);box-shadow:0 7px 16px -6px #2740a747}
 .ticket .top-art{position:absolute;top:0;right:0;width:50%;height:100%;z-index:-1;overflow:hidden;mask-image:linear-gradient(black 43%,transparent 69%)}
 .top-art>svg{width:100%;position:absolute;top:-7px;right:-8px}
@@ -220,12 +220,20 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .clock{font:600 14px/1.2 Arial,sans-serif;letter-spacing:.45px;gap:7px;padding:6px 10px;border-radius:20px;background:#152555cf;border:1px solid #ffffff47;font-variant-numeric:tabular-nums}
 .clock:before{content:"";width:7px;height:7px;border-radius:50%;background:#69ffcc;box-shadow:0 0 6px #4cfbc5}
 .on-shift{margin-top:7px}
-.on-shift strong{font-size:clamp(23px,6.6vw,28px);max-width:74%;text-wrap:balance}
-.on-shift .name-line{display:flex;align-items:center;gap:7px;max-width:80%}
+.on-shift{width:81%;text-align:left}
+.staff-name{display:block;min-width:0;white-space:nowrap;line-height:1.4}
+.staff-name.wrap{white-space:normal}
+.staff-name .part{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.tom-row>div:nth-child(2){min-width:0;flex:1}
+.on-shift .staff-name{text-shadow:0 1px 3px #16347f44}
+.ticket.long-name .top-art{width:44%}
+.ticket.long-name .top-art>svg{top:2px;mask-image:linear-gradient(to right,transparent 40%,black 57%);-webkit-mask-image:linear-gradient(to right,transparent 40%,black 57%)}
+
+.on-shift .name-line{display:flex;align-items:center;gap:7px}
 .name-line+.name-line{margin-top:7px}
-.name-line strong{max-width:100%;font-size:19px}
-.name-line span{background:#0d1a5970;padding:3px 8px;font-size:12px;white-space:nowrap;border-radius:9px;color:#fff0bc}
-.name-line[data-shift="บ"] span{color:#f3daff}
+.name-line strong{flex:1;font-size:19px}
+.name-line>span{background:#0d1a5970;padding:3px 8px;font-size:12px;white-space:nowrap;border-radius:9px;color:#fff0bc}
+.name-line[data-shift="บ"]>span{color:#f3daff}
 .route{margin-top:14px;background:linear-gradient(#0d1f593b,#131d593d);padding:10px 13px 8px;border-radius:15px;border:1px solid #ffffff30;backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 .legs{display:flex;margin:0 17px}
 .legs b{flex:1;justify-content:center;gap:6px;font-size:14px}
@@ -273,6 +281,60 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
  .tom-row strong{font-size:15px}.tom-row{gap:7px}.mine-line{padding:10px 8px;gap:6px}
  .staff-choice label{font-size:16px}.staff-choice select{max-width:48%}
 }
+.tom-row{--glow:#38cdaa;--text:#056452}
+.tom-row:has(.am){--glow:#ffb62f;--text:#803900}
+.tom-row:has(.pm){--glow:#a87bff;--text:#482199}
+.tom-row .staff-name{font-size:19px;font-weight:900;color:var(--text);-webkit-text-stroke:.3px;text-shadow:0 0 4px color-mix(in srgb,var(--glow) 44%,transparent),0 0 11px color-mix(in srgb,var(--glow) 62%,transparent)}
+.next-heading{margin:18px 0 8px}
+.next-list{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.next-card{padding:0 14px;background:#fff;border-radius:18px;border:1px solid #e1e7f9;box-shadow:0 3px 9px #2649b007}
+.next-duty,.next-total,.next-total span{display:flex;align-items:center}
+.next-duty{gap:10px;width:100%;padding:11px 0 9px}
+.next-duty .date{display:grid;place-items:center;width:44px;min-height:49px;color:#3553bc;border-radius:12px;background:#edf2ff;padding:4px 0}
+.next-duty .date b{color:#345ae1}
+.next-person{flex:1;min-width:0}
+.next-person strong{font-size:17px}
+.next-person small{display:block;margin-top:3px}
+.next-total{justify-content:space-between;width:100%;border-top:1px solid #eef1f9;padding:7px 0}
+.next-total small,.next-total span{font-size:12px}
+.next-total span{font-weight:bold;color:#3156ca;gap:4px}
+@media(max-width:365px){
+ .next-card{padding:0 10px}
+ .next-duty{gap:7px}
+ .next-duty .date{width:38px}
+ .next-person small{font-size:12px}
+ .next-duty .pill{padding:4px 6px;font-size:11px}
+}
+.ticket{background:#154180;isolation:isolate;box-shadow:0 7px 17px -7px #0d418955}
+.landscape,.landscape:after{pointer-events:none;position:absolute;inset:0;z-index:-1;overflow:hidden}
+.landscape:after{content:"";z-index:1;background:linear-gradient(90deg,#051839d9,#081f4999 43%,#0c2b5a52 66%,transparent 83%),linear-gradient(0deg,#071e4780,transparent 56%)}
+.long-name .landscape:after{background:linear-gradient(90deg,#051839db,#081f4999 50%,#08193170 73%,transparent 85%)}
+.landscape svg{width:100%;height:100%}
+.ticket .route{margin-top:11px;background:#0a214582;border-color:#edfcff59;backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+.ticket .card-header,.ticket .on-shift{text-shadow:0 1px 4px #06163880}
+.clock{background:#102752aa}
+.open-day{position:absolute;inset:0;width:100%;height:100%;border-radius:inherit;z-index:1}
+.weather-ctl{display:flex;gap:6px;align-items:center;position:relative;z-index:2;margin-top:10px;color:white;background:#09255257;border:1px solid #effaff59;padding:5px 9px;border-radius:18px;font-weight:600;font-size:12px;min-height:32px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.weather-ctl:before{content:"";position:absolute;inset:-5px}
+.weather-ctl svg{color:#ffe29b}
+.weather-ctl svg:last-child{color:white}
+.weather-ctl:hover{background:#061e48ae}
+.w-source{margin-top:16px;font-size:12px;color:#526991}
+.w-source a{text-decoration:underline}
+.w-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.w-options button{overflow:hidden;isolation:isolate;border-radius:14px;position:relative;height:86px;color:white;display:flex;align-items:flex-end;padding:10px;font-size:14px;font-weight:bold;text-shadow:0 1px 4px #061638}
+.w-options button[aria-pressed=true],.w-auto[aria-pressed=true]{outline:3px solid #4269ff;outline-offset:1px}
+.w-auto{width:100%;margin:6px 0 18px;display:flex;align-items:center;justify-content:space-between;padding:12px;background:#eaf2ff;color:#1e4499;border-radius:12px;gap:8px}
+.w-auto small{color:#345587}
+.w-label{font-size:14px;color:#526991;margin:4px 0 8px}
+.sky-drift{animation:drifting 22s ease-in-out infinite alternate}
+.sky-mist{animation:drifting 14s ease-in-out infinite alternate-reverse}
+.sky-fall{animation:downpour 1s linear infinite}
+.sky-twinkle{animation:twinkle 4s ease-in-out infinite alternate}
+@keyframes drifting{to{transform:translateX(19px)}}
+@keyframes downpour{to{transform:translate(-22px,90px)}}
+@keyframes twinkle{to{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.landscape *{animation:none!important}}
 </style>
 <main>
 <header><div class="logo"></div><div><h1>ตารางเวรการเงิน</h1><div class="sub">รพร.นครไทย<span class="sample"></span></div></div><button class="circle" aria-label="เมนู" onclick="menu()"></button></header>
@@ -347,7 +409,7 @@ if(deployed)document.querySelector('.sample').remove()
 const shifts={
  'ช':['เวรเช้า','08:30 – 16:30','am','sun'],
  'บ':['เวรบ่าย','16:30 – 00:30','pm','sunset'],
- 'ช/บ':['เช้า + บ่าย','08:30 – 00:30','both','logo']
+ 'ช/บ':['เวรเช้า - บ่าย','08:30 – 00:30','both','logo']
 }
 const meta=t=>Object.hasOwn(shifts,t)?shifts[t]:[t,'','other','cal']
 const params=new URLSearchParams(location.search)
@@ -397,59 +459,216 @@ function updateClock(instant){
  route.style.setProperty('--pct',pct+'%')
  route.querySelector('.cursor').hidden=instant<start||instant>=end
 }
+function staffName(name){
+ const parts=staffKey(name).split(' ').map(word=>'<span class="part">'+esc(word)+'</span>')
+ return '<strong class="staff-name">'+parts.join(' ')+'</strong>'
+}
+// Measure the displayed Thai font, including the device's own font metrics.
+function fitNames(){
+ const ticket=$('.ticket')
+ if(!ticket)return
+ let long=false
+ for(const node of view.querySelectorAll('.staff-name')){
+  node.classList.remove('wrap')
+  node.style.removeProperty('font-size')
+  const width=node.clientWidth
+  if(!width)continue
+  const base=parseFloat(getComputedStyle(node).fontSize)
+  const minimum=node.closest('.tom-row,.next-duty')?14:node.closest('.name-line')?16:18
+  const full=node.scrollWidth
+  if(node.closest('.on-shift')&&node.lastElementChild?.getBoundingClientRect().right>ticket.getBoundingClientRect().left+ticket.clientWidth*.65)long=true
+  if(full<=width)continue
+  let size=Math.max(minimum,Math.floor(base*width/full*2)/2)
+  node.style.fontSize=size+'px'
+  while(node.scrollWidth>width&&size>minimum){
+   size-=0.5
+   node.style.fontSize=size+'px'
+  }
+  if(node.scrollWidth>width)node.classList.add('wrap')
+ }
+ ticket.classList.toggle('long-name',long)
+}
+window.addEventListener('resize',fitNames)
+document.fonts?.ready.then(fitNames)
+document.fonts?.addEventListener('loadingdone',fitNames)
+// Weather requests use a fixed point near Nakhon Thai.
+const weatherURL='https://api.open-meteo.com/v1/forecast?latitude=17.10&longitude=100.84&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=sunrise,sunset&timezone=Asia%2FBangkok&forecast_days=1'
+const themes={
+ clear:['ฟ้าแจ่มใส','#1371d4','#81d7fc','#ffefb6','#648ce1','#3c91b7','#1d687e','#10365b'],
+ clouds:['เมฆมาก','#4a72a7','#a5c9ee','#ffedc9','#8699bc','#547894','#38527a','#183653'],
+ rain:['ฝนตก','#15345b','#647f9e','#a9cbd7','#587095','#355d7d','#254667','#122d4c'],
+ mist:['หมอกลง','#667f9f','#c9dfdf','#fff1cf','#a4b3bb','#71939f','#4b6d7b','#1e424e'],
+ dusk:['แสงเย็น','#564398','#ff967d','#ffd277','#ae6592','#755184','#513f70','#292952'],
+ night:['กลางคืน','#070f37','#334397','#bd86c6','#584087','#443978','#22255e','#101838']
+}
+let skyId=0
+function drawSky(mode,dark=false){
+ const uid='sky'+(++skyId)
+ const night=dark||mode==='night', rain=mode==='rain', mist=mode==='mist', cloudy=mode==='clouds'
+ const [,top,mid,base,far,ridge,forest,near]=themes[night?'night':mode]
+ const id=n=>uid+n, fill=n=>'url(#'+id(n)+')'
+ const linear=(n,a,b,c)=>`<linearGradient id="${id(n)}" x2="0" y2="1"><stop stop-color="${a}"/><stop offset=".69" stop-color="${b}"/><stop offset="1" stop-color="${c||b}"/></linearGradient>`
+ const cloudLight=night?'#9198df':rain?'#bdcfe0':mode==='dusk'?'#ffe4bf':'#fffefa'
+ const cloudDark=night?'#303b78':rain?'#506387':mode==='dusk'?'#eb839e':'#a8c8f1'
+ const wrap=(n,html)=>`<g class="${n}">${html}</g>`
+ const cloud=(x,y,scale,opacity)=>`<use href="#${id('puff')}" transform="translate(${x} ${y}) scale(${scale})" opacity="${opacity}"/>`
+ let seed=9257
+ const rand=()=> (seed=seed*16807%2147483647)/2147483647
+ let stars='',trees='',drops=''
+ if(night)for(let i=0;i<85;i++)stars+=`<circle cx="${Math.round(rand()*400)}" cy="${Math.round(rand()*135)}" r="${i%6===0?1.15:.55}" fill="#fff" opacity="${rand()*.7+.3}"/>`
+ for(let x=200;x<410;x+=3){
+  const y=201-(x-200)*.16-Math.max(x-345,0)*.64+rand()*5
+  trees+=`<use href="#${id('fir')}" transform="translate(${x} ${Math.round(y)}) scale(${(.24+rand()*.67).toFixed(2)})"/>`
+ }
+ if(rain)for(let i=0;i<32;i++)drops+=`<path d="M${Math.round(rand()*400)} ${Math.round(rand()*90)}l-3 12" opacity="${(.24+rand()*.52).toFixed(2)}"/>`
+ const sunY=mode==='dusk'?116:83
+ const orb=night?`<circle r="19" fill="#fffbe2" mask="${fill('luna')}"/>`:`<circle r="23" fill="${fill('sun')}"/>`
+ return `<svg viewBox="0 0 400 280" aria-hidden="true" preserveAspectRatio="none">
+ <defs>
+ ${linear('sky',top,mid,base)}${linear('sun','#fffffa','#fff4bc','#ffce65')}
+ ${linear('cloud',cloudLight,cloudLight,cloudDark)}${linear('mount',ridge,forest,near)}
+ <radialGradient id="${id('halo')}"><stop stop-color="${night?'#adceff':'#fffed3'}" stop-opacity=".95"/><stop offset=".35" stop-color="${night?'#a2b8ff':'#ffefb1'}" stop-opacity=".43"/><stop offset="1" stop-color="#fffceb" stop-opacity="0"/></radialGradient>
+ <mask id="${id('luna')}" maskUnits="userSpaceOnUse" x="-26" y="-26" width="52" height="52"><rect x="-26" y="-26" width="52" height="52" fill="white"/><circle cx="8" cy="-8" r="18" fill="black"/></mask>
+ <path id="${id('puff')}" fill="${fill('cloud')}" d="M0 0Q6-6 19-5Q22-16 36-15C38-36 61-43 76-28Q86-31 91-21Q107-23 112-9Q132-10 140-1Q83 6 0 0Z"/>
+ <path id="${id('fir')}" d="M0 0v-5h-6l4-7h-3l4-7h-2l4-11 4 11H3l4 7H4l4 7H2v5Z"/>
+ <pattern id="${id('rain')}" width="400" height="90" patternUnits="userSpaceOnUse"><g stroke="white" stroke-width=".85" stroke-linecap="round">${drops}</g></pattern>
+ </defs>
+ <rect width="400" height="168" fill="${fill('sky')}"/>
+ ${wrap('sky-twinkle',stars)}
+ ${rain?'':`<g transform="translate(344 ${sunY})" opacity="${mist?.42:1}"><circle r="${night?51:86}" fill="${fill('halo')}"/>${orb}</g>`}
+ ${wrap('sky-drift',cloud(150,65,.75,.44)+cloud(222,102,.65,.84)+cloud(340,111,.82,.94)+cloud(90,111,1,.6))}
+ ${cloudy||rain?wrap('sky-mist',cloud(78,70,2,.85)+cloud(220,93,1.6,.98)+cloud(300,106,1.3,1)+cloud(150,112,1,.9)):''}
+ <path d="M0 138L126 106 176 128 210 110 228 117 247 113 287 134 313 123 322 126 366 105 383 111 400 104V280H0Z" fill="${far}" opacity=".7"/>
+ <path fill="${ridge}" d="M0 111L104 96 189 143 236 123 275 146 298 148 330 139 371 116 400 109V280H0Z"/>
+ <path fill="${base}" opacity=".32" d="M245 143l91-12-27 11-32 4 99 2-134 13Z"/>
+ <path fill="${fill('mount')}" d="M0 113L110 120 185 145 235 128 273 147 300 151 340 138 379 121 400 116V280H0Z"/>
+ <path fill="${near}" d="M0 141Q100 165 143 155T246 188Q321 172 345 168T400 113V280H0Z"/>
+ <g fill="${near}">${trees}</g>
+ ${mist?wrap('sky-mist','<path d="M-30 127Q180 80 452 108M-60 157Q110 122 451 139M-40 190Q300 175 450 156" fill="none" stroke="#f5ffff" stroke-width="23" opacity=".68" style="filter:blur(10px)"/>'):''}
+ ${rain?wrap('sky-fall',`<rect x="0" y="-90" width="450" height="380" fill="${fill('rain')}"/>`):''}
+ </svg>`
+}
+let forecast=null, weatherMode='auto', fetching=false, lastTry=0
+const zoneDate=s=>Date.parse(s+':00+07:00')
+function weatherState(){
+ const stamp=Date.now(),hour=+thaiTime.format(stamp).slice(0,2)
+ const valid=forecast && stamp-forecast.at<60*60*1000 && stamp>=forecast.at-300000
+ const night=valid?stamp<forecast.rise||stamp>=forecast.set:hour<6||hour>=18
+ const twilight=valid?Math.abs(stamp-forecast.rise)<1800000||Math.abs(stamp-forecast.set)<1800000:hour===6||hour===17
+ const code=valid?forecast.code:null
+ const rain=code>=51, mist=code===45||code===48, clouds=code===2||code===3
+ const theme=rain?'rain':mist?'mist':twilight?'dusk':clouds?'clouds':night?'night':'clear'
+ const label=code>=95?'ฝนฟ้าคะนอง':rain?'ฝนตก':mist?'หมอกลง':code===3?'เมฆมาก':code===2?'เมฆบางส่วน':code===1?'เมฆเล็กน้อย':'ฟ้าแจ่มใส'
+ const live=valid?'นครไทย · '+Math.round(forecast.temp)+'°C · '+label:fetching?'กำลังดูอากาศนครไทย':'นครไทย · ภาพตามช่วงเวลา'
+ if(weatherMode!=='auto')return {theme:weatherMode,dark:weatherMode==='night',text:'จำลอง · '+themes[weatherMode][0],live,valid}
+ return {theme,dark:night&&!twilight,text:live,live,valid}
+}
+function refreshArt(){
+ const sky=$('.ticket .landscape'), control=$('.weather-ctl')
+ if(!sky||!control)return
+ const {theme,dark,text}=weatherState(), signature=theme+dark
+ if(sky.dataset.effect!==signature){sky.dataset.effect=signature; sky.innerHTML=drawSky(theme,dark)}
+ if(control.dataset.text!==text){
+  control.dataset.text=text
+  control.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1116 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>'+esc(text)+icon('down',14)
+ }
+}
+function selectWeather(mode){
+ weatherMode=mode
+ modal.close()
+ refreshArt()
+ if(mode==='auto')checkWeather(true)
+}
+function showWeather(){
+ const {live,valid}=weatherState()
+ const note=valid?'อัปเดตข้อมูลเวลา '+thaiTime.format(forecast.at).slice(0,5)+' น.':fetching?'กำลังโหลดข้อมูล':'ยังไม่พบข้อมูลล่าสุด จึงใช้ภาพตามเวลาไทย'
+ show('อากาศที่นครไทย',`<button class="w-auto" aria-pressed="${weatherMode==='auto'}" onclick="selectWeather('auto')"><b>อัตโนมัติ</b><small>${esc(live)}</small></button>
+ <div class="w-label">ลองเปลี่ยนภาพพื้นหลัง</div>
+ <div class="w-options">${Object.entries(themes).map(([name,colors])=>`<button aria-pressed="${weatherMode===name}" onclick="selectWeather('${name}')"><span class="landscape">${drawSky(name)}</span>${colors[0]}</button>`).join('')}</div>
+ <div class="w-source">${note}<br>อากาศโดยประมาณบริเวณนครไทย จาก <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></div>`)
+}
+async function checkWeather(force=false){
+ refreshArt()
+ if(fetching||document.hidden||(!force&&Date.now()-lastTry<(weatherState().valid?900000:120000)))return
+ fetching=true;lastTry=Date.now();refreshArt()
+ const controller=new AbortController(),cancel=setTimeout(()=>controller.abort(),9000)
+ try{
+  const response=await fetch(weatherURL,{signal:controller.signal,referrerPolicy:'no-referrer',credentials:'omit',cache:'no-store'})
+  if(!response.ok)throw Error('weather unavailable')
+  const {current,daily}=await response.json()
+  const record={at:zoneDate(current.time),code:current.weather_code,temp:current.temperature_2m,rise:zoneDate(daily.sunrise[0]),set:zoneDate(daily.sunset[0])}
+  if(Object.values(record).every(Number.isFinite))forecast=record
+ }catch{}finally{
+  clearTimeout(cancel);fetching=false;refreshArt()
+ }
+}
+
 function dutyCard(){
  const d=cardDay||defaultDay()
  const shiftsToday=entries(d)
- const painting=`<svg viewBox="0 0 200 212" aria-hidden="true">
- <defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffed2"/><stop offset="1" stop-color="#ffbd5a"/></linearGradient><linearGradient id="hills"><stop stop-color="#5476e6" stop-opacity="0"/><stop offset="1" stop-color="#9fc9ff"/></linearGradient></defs>
- <circle cx="143" cy="92" r="88" fill="#d5f1ff" opacity=".1"/><circle cx="143" cy="92" r="65" fill="#fff" opacity=".1"/><circle cx="143" cy="92" r="42" fill="url(#sun)"/>
- <g fill="#fff" opacity=".85"><path d="M45 74q2-7 11-7a13 13 0 0 1 25-2q9-3 14 9z"/><path d="M145 52q3-7 11-7a17 17 0 0 1 32-2q10-1 15 9z"/></g>
- <path fill="url(#hills)" d="M0 154Q28 107 67 122T154 116T200 99V212H0Z"/>
- <path fill="#284fbd" d="M0 194Q65 140 107 151T200 132V212H0Z"/>
- <path fill="#142f94" d="M42 213Q114 172 136 174T200 141V214Z"/>
- <g fill="#132e87"><path id="fir" d="M172 170v-9h-11l6-11h-4l6-11h-3l8-18 8 18h-3l6 11h-4l6 11h-11v9z"/><use href="#fir" transform="translate(12 66) scale(.78)"/><use href="#fir" transform="translate(66 42) scale(.72)"/></g>
- <path d="M81 100q5-2 9 4 0-6 7-7m-33-8q4-1 7 3 2-5 7-5" stroke="#203c9f" stroke-width="2" stroke-linecap="round" fill="none"/>
- </svg>`
  const isLate=key(d)===key(step(today,-1))&&overnight(Date.now())
  const title=isLate?'เวรต่อเนื่องจากเมื่อวาน':key(d)===key(today)?'รวมเวรวันนี้':'เวรประจำวัน'
  const single=shiftsToday.length===1&&Object.hasOwn(shifts,shiftsToday[0].code)
- const names=single?'<strong>'+esc(shiftsToday[0].name)+'</strong>':shiftsToday.map(e=>
-  `<div class="name-line" data-shift="${esc(e.code)}"><span>${esc(meta(e.code)[0])}</span><strong>${esc(e.name)}</strong></div>`
+ const names=single?staffName(shiftsToday[0].name):shiftsToday.map(e=>
+  `<div class="name-line" data-shift="${esc(e.code)}"><span>${esc(meta(e.code)[0])}</span>${staffName(e.name)}</div>`
  ).join('')
  return `<div class="heading day-heading"><h2>${title}</h2><div class="flex">${cardDay?'<button class="reset-day" onclick="cardDay=null;render()">กลับ</button>':''}<button aria-label="วันก่อนหน้า" onclick="pageDay(-1)">${icon('left',18)}</button><button aria-label="วันถัดไป" onclick="pageDay(1)">${icon('right',18)}</button></div></div>
- <button class="ticket" data-day="${key(d)}" onclick="dayDetails('${key(d)}')">
- <div class="top-art">${painting}</div>
+ <article class="ticket" data-day="${key(d)}">
+ <div class="landscape"></div>
+ <button class="open-day" aria-label="ดูรายละเอียดเวร" onclick="dayDetails('${key(d)}')"></button>
  <div class="card-header"><span class="card-date">${icon('cal',15)}${dateText(d)}</span><time class="clock" aria-label="เวลาปัจจุบันในประเทศไทย"></time></div>
  <div class="on-shift">${names||'<strong>'+(rows(d).length?'ไม่มีเวรที่ระบุ':'ยังไม่มีตารางเวร')+'</strong>'}</div>
- ${timeline(d,shiftsToday)}</button>`
+ <button type="button" class="weather-ctl" aria-label="สภาพอากาศและภาพพื้นหลัง" onclick="showWeather()"></button>
+ ${timeline(d,shiftsToday)}</article>`
 }
 function tomorrowCard(){
  const d=step(today,1)
  const team=entries(d).map(e=>{
   const [name,time,color,symbol]=meta(e.code)
-  return `<div class="tom-row"><div class="circle ${color}">${icon(symbol,22)}</div><div><strong>${esc(e.name)}</strong><small>${time}</small></div><span class="pill ${color}">${esc(name)}</span></div>`
+  return `<div class="tom-row"><div class="circle ${color}">${icon(symbol,22)}</div><div>${staffName(e.name)}<small>${time}</small></div><span class="pill ${color}">${esc(name)}</span></div>`
  }).join('')
  return `<div class="tom-head"><h2>เวรพรุ่งนี้</h2><small>${dateText(d)}</small></div><button class="tom" onclick="dayDetails('${key(d)}')">${team||'<div class="empty">'+(rows(d).length?'ไม่มีเวรที่ระบุ':'ยังไม่มีตารางเวร')+'</div>'}</button>`
 }
-function personal(){
- const top=dutyCard()+tomorrowCard()
- const people=staff(today)
- if(!people.length)return top
- if(!people.some(p=>p.name===person))person=entries(today)[0]?.name||people[0].name
- let total=0
- for(let d=first(today);month(d)===month(today);d=step(d,1)){
-  for(const e of entries(d,true))total+=e.count
+// Follow the full roster for today's Bangkok date, independently of the date
+// being previewed above and the selection in the individual calendar.
+function nextDuties(){
+ const team=new Map()
+ for(const e of entries(today)){
+  if(e.name&&!team.has(e.name))team.set(e.name,{name:e.name,total:0,next:null})
  }
- const head=`<div class="staff-choice"><label for="staff">เวรถัดไปของฉัน</label><select id="staff" onchange="person=this.value;render()">${people.map(p=>`<option value="${esc(p.name)}" ${p.name===person?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`
- let next=''
- for(let n=1;n<=62&&!next;n++){
-  const d=step(today,n)
-  const e=entries(d,true).find(e=>e.count>0)
-  if(!e)continue
-  const [name,time,color,symbol]=meta(e.code)
-  next=`<button class="mine-line" onclick="dayDetails('${key(d)}')"><span class="date"><b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span><span><b>${fmt(d,{weekday:'long'})}</b><small>${time}</small></span><span class="pill ${color}">${icon(symbol,16)}${esc(name)}</span>${icon('right',16)}</button>`
+ if(!team.size)return ''
+ let pending=team.size
+ const currentMonth=month(today)
+ const dates=Object.keys(data.months).filter(m=>/^\d{4}-\d{2}$/.test(m)&&m>=currentMonth).sort()
+ for(const m of dates){
+  if(!pending&&m!==currentMonth)break
+  for(let d=new Date(m+'-01T12:00:00');month(d)===m;d=step(d,1)){
+   for(const e of entries(d)){
+    const member=team.get(e.name)
+    if(!member)continue
+    if(m===currentMonth)member.total+=e.count
+    if(d>today&&!member.next){
+     member.next={day:d,code:e.code}
+     pending--
+    }
+   }
+   if(!pending&&m!==currentMonth)break
+  }
  }
- return top+head+`<div class="mine-list">${next||'<p class="empty">ยังไม่มีเวรครั้งถัดไปใน 62 วัน</p>'}</div><div class="more"><small>เดือนนี้ ${total} เวร · ${total*8} ชั่วโมง</small><button onclick="choose('${key(today)}',2)">ดูทั้งเดือน ${icon('right',16)}</button></div>`
+ const cards=Array.from(team.values(),({name,total,next})=>{
+  const d=next?.day
+  const [label,time,color]=next?meta(next.code):['','','']
+  const date=d?`<span class="date"><b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span>`:`<span class="date">${icon('cal',21)}</span>`
+  const when=d?fmt(d,d.getFullYear()===today.getFullYear()?{weekday:'short'}:{year:'numeric'}):''
+  const detail=d?[when,time].filter(Boolean).join(' · '):'ยังไม่มีข้อมูลเวรถัดไป'
+  const badge=d?`<span class="pill ${color}">${esc(label)}</span>`:''
+  const body=`${date}<div class="next-person">${staffName(name)}<small>${detail}</small></div>${badge}`
+  return `<div class="next-card">${d?`<button class="next-duty" onclick="dayDetails('${key(d)}')">${body}</button>`:`<div class="next-duty">${body}</div>`}<button class="next-total"><small>เดือนนี้ ${total} เวร · ${total*8} ชั่วโมง</small><span>ดูรายเดือน ${icon('right',14)}</span></button></div>`
+ }).join('')
+ return `<div class="heading next-heading"><h2>เวรถัดไป</h2><small>ของผู้ขึ้นเวรวันนี้</small></div><div class="next-list">${cards}</div>`
+}
+function home(){
+ return dutyCard()+tomorrowCard()+nextDuties()
 }
 function agenda(){
  const start=step(selected,-selected.getDay()), end=step(start,6)
@@ -481,11 +700,12 @@ function example(){
  const db={types:['ช','บ','ช/บ','OFF','ลา'].map((name,i)=>({name,id:String(i),n:[1,1,2,0,0][i]})),months:{}}
  for(let j=-2;j<=2;j++){
   const base=first(today,j)
-  const rows=db.months[month(base)]=['กานดา ใจดี','นภัสสร สุขใจ','วิภา แสงทอง','ชลธิชา มีสุข','อรทัย พูนผล'].map(name=>({name,days:{}}))
+  const rows=db.months[month(base)]=['นางสาวกานดา สุขเกษม','นางสาวนภัสสร สุขใจ','วิภา แสงทอง','ชลธิชา มีสุข','อรทัย พูนผล'].map(name=>({name,days:{}}))
   for(let d=base;month(d)===month(base);d=step(d,1)){
    const n=Math.round((d-today)/86400000),i=(n+100)%5
-   if(n===0)rows[i].days[d.getDate()]='2'
-   else if(n===1 || d.getDay()===0){rows[i].days[d.getDate()]='0';rows[(i+1)%5].days[d.getDate()]='1'}
+   if(n===0){rows[0].days[d.getDate()]='0';rows[1].days[d.getDate()]='1'}
+   else if(n===1)rows[2].days[d.getDate()]='2'
+   else if(d.getDay()===0){rows[i].days[d.getDate()]='0';rows[(i+1)%5].days[d.getDate()]='1'}
    else rows[(i+1)%5].days[d.getDate()]=d.getDay()===6||n===3?'2':n===2?'0':'1'
   }
  }
@@ -527,7 +747,7 @@ function show(title,content){
  modal.showModal()
 }
 function menu(){
- show('ตารางเวรการเงิน',`<p>งานการเงินและบัญชี</p><p class="sub">โรงพยาบาลสมเด็จพระยุพราชนครไทย</p><a class="row" href="${full}">${icon('web')} เปิดเว็บเต็ม ${icon('right',17)}</a><div class="row sub">${demo?'กำลังแสดงข้อมูลตัวอย่าง ชื่อและเวรเป็นข้อมูลสมมติ':'หน้ามือถือสำหรับดูเวรเท่านั้น'}<br>เวรบ่ายสิ้นสุดเวลา 00:30 น. ของวันถัดไป</div>`)
+ show('ตารางเวรการเงิน',`<p>งานการเงินและบัญชี</p><p class="sub">โรงพยาบาลสมเด็จพระยุพราชนครไทย</p><a class="row" aria-label="เปิดเว็บเต็ม" href="${full}">${icon('web')} เปิดเว็บเต็ม ${icon('right',17)}</a><div class="row sub">${demo?'กำลังแสดงข้อมูลตัวอย่าง ชื่อและเวรเป็นข้อมูลสมมติ':'หน้ามือถือสำหรับดูเวรเท่านั้น'}<br>เวรบ่ายสิ้นสุดเวลา 00:30 น. ของวันถัดไป</div>`)
 }
 function move(n){
  selected=(design===4?tab===1:tab===0)?step(selected,n*7):first(selected,n)
@@ -595,7 +815,12 @@ function individual(){
 function render(){
  $('nav').innerHTML=(design===4?['ปฏิทิน','สัปดาห์','เวรรายคน']:['หน้าหลัก','ปฏิทิน','เวรรายคน']).map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon((design===4?['cal','logo','user']:['home','cal','user'])[i])}</span>${s}</button>`).join('')
  if(!data)return
- if(tab===0&&design===2){view.innerHTML=personal();updateClock(Date.now());return}
+ if(tab===0&&design===2){view.innerHTML=home()
+  view.querySelectorAll('.next-card').forEach(card=>{
+   const name=card.querySelector('.staff-name').textContent
+   card.querySelector('.next-total').onclick=()=>{person=name;choose(key(today),2)}
+  })
+  fitNames();updateClock(Date.now());refreshArt();return}
  if((tab===0&&design===3)||(tab===1&&design===4)){view.innerHTML=agenda();return}
  if(tab===0&&design===4){view.innerHTML=nightCalendar();return}
  const week='<div class="grid">'+Array.from({length:7},(_,i)=>day(step(selected,i-selected.getDay()),true)).join('')+'</div>'
@@ -654,6 +879,9 @@ function tick(){
  if(!cardDay&&ticket.dataset.day!==key(defaultDay())){render();return}
  updateClock(instant)
 }
+checkWeather()
+setInterval(()=>checkWeather(),60000)
+document.addEventListener('visibilitychange',()=>checkWeather())
 setInterval(tick,1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
 window.addEventListener('pageshow',tick)
