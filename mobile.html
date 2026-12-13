@@ -343,6 +343,23 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 @keyframes downpour{to{transform:translate(-22px,90px)}}
 @keyframes twinkle{to{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.landscape *{animation:none!important}}
+.install-entry{width:100%;display:flex;align-items:center;gap:12px;margin:18px 0 2px;background:linear-gradient(115deg,#204ac0,#466bea);border-radius:17px;color:white;padding:14px;box-shadow:0 5px 12px #2145b921}
+.install-entry strong{display:block;font-size:17px}
+.install-entry small{display:block;color:#e3eeff;font-size:12px}
+.install-entry .app-mark{width:44px;height:44px;display:grid;place-items:center;background:#ffffff20;border:1px solid #ffffff50;border-radius:13px}
+.install-entry>svg{margin-left:auto}
+.install-entry:disabled{background:#11765f;cursor:default}
+.install-entry+a.row{margin-top:6px;min-height:62px}
+.install-entry+a.row svg:last-child{margin-left:auto}
+.platforms{display:flex;gap:4px;border-radius:14px;background:#ecf1fc;padding:4px;margin:6px 0 18px}
+.platforms button{border-radius:11px;flex:1;text-align:center;color:#445675;font-weight:600;padding:10px 2px;font-size:14px}
+.platforms button[aria-pressed=true]{background:white;color:#264fce;box-shadow:0 1px 6px #1a336217}
+.install-steps{counter-reset:step;list-style:none;padding:0;margin:12px 0 16px}
+.install-steps li{position:relative;min-height:30px;padding:2px 0 0 40px;line-height:1.6;margin:14px 0;counter-increment:step}
+.install-steps li:before{content:counter(step);display:grid;place-items:center;position:absolute;left:0;top:0;background:#e8efff;color:#284fcb;font-size:14px;font-weight:bold;height:28px;width:28px;border-radius:50%}
+.install-steps svg{display:inline-block;vertical-align:-4px;color:var(--teal)}
+.install-tip{font-size:13px;color:var(--sub);background:#8494bc14;border-radius:12px;padding:11px 13px}
+.install-back{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;color:var(--teal);font-weight:bold;margin-top:14px;min-height:42px}
 </style>
 <main>
 <header><div class="logo"></div><div><h1>ตารางเวรการเงิน</h1><div class="sub">รพร.นครไทย<span class="sample"></span></div></div><button class="circle" aria-label="เมนู" onclick="menu()"></button></header>
@@ -382,6 +399,10 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 </template>
 <script>
 const icons={
+ install:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+ check:'<path d="m4 12 5 5L20 6"/>',
+ share:'<path d="M12 15V2m-4 4 4-4 4 4M7 9H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V10a1 1 0 0 0-1-1h-2"/>',
+ plusSquare:'<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 12h10m-5-5v10"/>',
  cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h1m3 0h1m3 0h.2M8 17h1m3 0h1"/>',
  logo:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M9 15l2 2 4-4"/>',
  menu:'<path d="M4 6h16M4 12h16M4 18h16"/>',
@@ -752,10 +773,76 @@ function entries(d,individual=false){
 function show(title,content){
  $('#title').textContent=title
  $('#content').innerHTML=content
- modal.showModal()
+ if(!modal.open)modal.showModal()
+}
+const appleMobile=/iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+ (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1)
+const standalone=window.matchMedia('(display-mode: standalone)')
+let installEvent=null, installed=false, prompting=false
+function isInstalled(){
+ return installed||standalone.matches||navigator.standalone===true
+}
+function syncInstallButton(){
+ const button=$('#install-app')
+ if(!button)return
+ const done=isInstalled()
+ button.disabled=done||prompting
+ const label=done?'ติดตั้งตารางเวรแล้ว':prompting?'กำลังเปิดหน้าติดตั้ง…':'ติดตั้งตารางเวร'
+ const note=done?'เปิดได้จากหน้าจอโฮม':'เพิ่มไอคอนบนหน้าจอโฮม'
+ button.innerHTML=`<span class="app-mark">${icon('logo',28)}</span><span><strong>${label}</strong><small>${note}</small></span>${icon(done?'check':'install',22)}`
+}
+window.addEventListener('beforeinstallprompt',event=>{
+ if(demo||appleMobile||isInstalled())return
+ event.preventDefault()
+ installEvent=event
+ syncInstallButton()
+})
+window.addEventListener('appinstalled',()=>{
+ installed=true
+ installEvent=null
+ if(modal.open && $('#install-guide'))menu()
+ syncInstallButton()
+})
+standalone.addEventListener?.('change',syncInstallButton)
+function installGuide(platform,notice=''){
+ const ios=platform==='ios'
+ const steps=ios
+ ?[`เปิดหน้าตารางเวรใน <b>Safari</b>`,`แตะปุ่ม <b>แชร์</b> ${icon('share',20)} ถ้าไม่เห็น ให้แตะปุ่มเพิ่มเติมก่อน`,`เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> ${icon('plusSquare',18)}`,`ถ้ามีตัวเลือก <b>เปิดเป็นเว็บแอป</b> ให้เปิดไว้ แล้วแตะ <b>เพิ่ม</b>`]
+ :[`เปิดหน้าตารางเวรใน <b>Chrome</b>`,`แตะเมนู <b>⋮</b> มุมขวาบนของ Chrome`,`เลือก <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b>`,`แตะ <b>ติดตั้ง</b> หรือ <b>สร้างทางลัด</b> แล้วทำตามคำแนะนำบนหน้าจอ`]
+ const note=demo?'หน้านี้เป็นตัวอย่าง ให้ทำตามขั้นตอนบนเว็บตารางเวรจริง':ios?'ถ้าไม่พบเมนูเพิ่มไปยังหน้าจอโฮม ให้เลื่อนลงในเมนูแชร์แล้วเลือกแก้ไขการทำงาน':'ถ้าเปิดจาก LINE ให้เลือกเปิดใน Chrome ก่อน'
+ show('ติดตั้งตารางเวร',`<div id="install-guide">
+ <div class="platforms" role="group" aria-label="เลือกอุปกรณ์">
+ <button aria-pressed="${ios}" onclick="installGuide('ios')">iPhone / iPad</button>
+ <button aria-pressed="${!ios}" onclick="installGuide('android')">Android</button></div>
+ ${notice?'<p class="sub" role="status">'+esc(notice)+'</p>':''}
+ <ol class="install-steps">${steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
+ <div class="install-tip">${note}</div>
+ <button class="install-back" onclick="menu()">${icon('left',16)} กลับไปที่เมนู</button></div>`)
+ modal.scrollTop=0
+ $('#install-guide [aria-pressed=true]').focus({preventScroll:true})
+}
+async function installApp(){
+ if(isInstalled()||prompting)return
+ if(appleMobile||!installEvent)return installGuide(appleMobile?'ios':'android')
+ const event=installEvent
+ installEvent=null
+ prompting=true
+ syncInstallButton()
+ try{
+  await event.prompt()
+  const choice=await event.userChoice
+  if(choice.outcome==='accepted' && modal.open && $('#install-app'))modal.close()
+ }catch{
+  if(modal.open && $('#install-app')&&!isInstalled())installGuide('android','เปิดหน้าติดตั้งอัตโนมัติไม่ได้ ลองใช้เมนู Chrome ได้ครับ')
+ }finally{
+  prompting=false
+  syncInstallButton()
+ }
 }
 function menu(){
- show('ตารางเวรการเงิน',`<p>งานการเงินและบัญชี</p><p class="sub">โรงพยาบาลสมเด็จพระยุพราชนครไทย</p><a class="row" aria-label="เปิดเว็บเต็ม" href="${full}">${icon('web')} เปิดเว็บเต็ม ${icon('right',17)}</a><div class="row sub">${demo?'กำลังแสดงข้อมูลตัวอย่าง ชื่อและเวรเป็นข้อมูลสมมติ':'หน้ามือถือสำหรับดูเวรเท่านั้น'}<br>เวรบ่ายสิ้นสุดเวลา 00:30 น. ของวันถัดไป</div>`)
+ show('ตารางเวรการเงิน',`<p>งานการเงินและบัญชี</p><p class="sub">โรงพยาบาลสมเด็จพระยุพราชนครไทย</p><button id="install-app" class="install-entry" onclick="installApp()"></button><a class="row" aria-label="เปิดเว็บเต็ม" href="${full}">${icon('web')} เปิดเว็บเต็ม ${icon('right',17)}</a><div class="row sub">${demo?'กำลังแสดงข้อมูลตัวอย่าง ชื่อและเวรเป็นข้อมูลสมมติ':'หน้ามือถือสำหรับดูเวรเท่านั้น'}<br>เวรบ่ายสิ้นสุดเวลา 00:30 น. ของวันถัดไป</div>`)
+ syncInstallButton()
+ modal.scrollTop=0
 }
 function move(n){
  selected=(design===4?tab===1:tab===0)?step(selected,n*7):first(selected,n)
