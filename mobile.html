@@ -88,6 +88,106 @@ select,.select{width:100%;border:1px solid #cbdfe1;border-radius:13px;background
 @media(max-width:370px){
 main{padding-inline:12px}.row,.list .row{gap:7px;width:calc(100% - 24px)}.row .circle{width:35px;height:35px}.row strong,.row .who{font-size:14px}.list .detail{padding-left:9px}.bar button:first-child{font-size:16px}.bar .flex{gap:0}.banner p{font-size:12px}.banner{padding-left:14px}.pill{padding:4px 7px}.grid{gap:1px}h1{font-size:19px}
 }
+#switch{background:#fff;display:flex;justify-content:center;max-width:490px;gap:5px;margin:auto;padding:8px 9px;font-size:13px;position:relative;border-bottom:1px solid #dde4ea}
+#switch a{padding:8px 0;flex:1;text-align:center;border-radius:9px;color:#435267;font-weight:700}
+#switch a[aria-current]{background:var(--accent);color:white}
+#switch a:hover{box-shadow:inset 0 0 0 1px var(--accent)}
+:root{--accent:#007e76}
+body[data-style="2"]{--accent:#345ae1;--teal:#314ec7;--ink:#15274b;background:#dee6f7}
+body[data-style="3"]{--accent:#c04a2b;--teal:#b84124;--ink:#372725;--sub:#7c655a;--line:#ecddd4;background:#efe5da}
+body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc;--line:#323447;background:#0d101c;color-scheme:dark}
+[data-style="2"] main{background:linear-gradient(#e5edff,#f6f8ff 365px)}
+[data-style="2"] .logo,[data-style="2"] .day[aria-current]{background:#345ae1;box-shadow:none}
+[data-style="2"] .active span,[data-style="2"] .today{background:#e6ecff;border-color:#c6d6ff}
+[data-style="2"] .banner{background:#305acd}
+[data-style="2"] .dot{background:#7295fd}
+.staff-choice{display:flex;align-items:center;gap:12px;padding:0 0 12px;margin-top:24px}
+.staff-choice label{font-weight:bold;font-size:20px;white-space:nowrap}
+.staff-choice select{margin:0 0 0 auto;color:#2448b6;background:#fff;border:1px solid #d3dffd;font-size:14px;font-weight:bold;width:auto;max-width:68%;padding:9px 8px}
+.ticket{position:relative;width:100%;isolation:isolate;padding:21px;color:#fff;background:linear-gradient(115deg,#21399c,#4168ed 68%,#669bfd);border-radius:23px;overflow:hidden;box-shadow:0 10px 20px -9px #1e46c95c}
+.ticket>svg{position:absolute;bottom:0;right:0;width:53%;height:auto;z-index:-1}
+.ticket .badge{display:inline-flex;align-items:center;gap:6px;font-size:13px;background:#ffffff25;padding:5px 11px;border-radius:30px;font-weight:bold}
+.ticket h2{font-size:25px;margin:12px 0 3px}
+.ticket p{font-size:17px;font-weight:bold}
+.ticket .jump{margin-top:21px;display:flex;align-items:center;font-size:13px;gap:4px}
+.metrics{display:flex;background:#fff;box-shadow:0 2px 12px #19275109;border-radius:16px;padding:14px 0;margin:16px 0 0}
+.metrics div{flex:1;display:grid;justify-items:center;gap:1px}
+.metrics div+div{border-left:1px solid var(--line)}
+.metrics b{font-size:21px;line-height:1.3}
+.metrics small{font-size:12px}
+.mine-list{display:grid;gap:9px}
+.mine-line{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e5eafa;border-radius:17px;padding:13px 14px}
+.mine-line .date{background:#edf2ff;color:#344eab;padding:5px 0;border-radius:11px}
+.mine-line .date b{color:#345ae1}
+.mine-line span:nth-child(2){flex:1;display:grid}
+[data-style="3"] main{background:#fffbf4}
+[data-style="3"] .logo,[data-style="3"] .day[aria-current]{background:#cb5030;box-shadow:none}
+[data-style="3"] .logo{border-radius:50%}
+[data-style="3"] .dot{background:#e46d49}
+[data-style="3"] .banner{background:#a84427}
+[data-style="3"] .active span,[data-style="3"] .today,[data-style="3"] header button{background:#ffe7d9!important;border-color:#f4bb9f}
+[data-style="3"] nav{background:#fffaf2}
+.weekhead{margin:25px 0 13px;display:flex;align-items:center;justify-content:space-between}
+.weekhead h2{font-size:25px;letter-spacing:-.6px}
+.weekhead button{border-radius:50%;background:white;border:1px solid #eddfd4;height:38px;width:38px;display:grid;place-items:center}
+.weekhead .flex{gap:5px}
+.weekhead .today{width:auto;border-radius:30px}
+.ribbon{display:flex;align-items:center;justify-content:space-between;font-size:13px;margin-bottom:12px}
+.ribbon button{display:flex;align-items:center;gap:6px;color:var(--teal);font-weight:bold}
+.agenda{border-top:1px solid #e8d9c9}
+.agenda>button{width:100%;display:grid;grid-template-columns:56px minmax(0,1fr) 16px;align-items:center;gap:12px;padding:15px 5px;border-bottom:1px solid #e8d9c9}
+.agenda .stamp{display:grid;justify-items:center;color:#8d7160;font-size:13px}
+.agenda .stamp b{font:600 31px/1.1 Georgia,serif;color:var(--ink)}
+.agenda .on{background:#ffeadc;border-radius:18px;border-color:transparent;margin:9px 0;padding-block:16px}
+.agenda .on .stamp,.agenda .on .stamp b{color:#b63614;font-weight:bold}
+.events{display:grid;gap:12px}
+.event{display:grid;padding:0 0 0 13px;position:relative;gap:3px;overflow-wrap:anywhere}
+.event::before{content:"";width:3px;border-radius:4px;position:absolute;top:3px;bottom:3px;left:0;background:#a49eb7}
+.event.am::before{background:#f29a1c}.event.pm::before{background:#9070d2}.event.both::before{background:#349586}
+.event:is(.am,.pm,.other,.both){background:none;color:inherit}
+.event b{font-size:16px}
+.event small{display:flex;align-items:center;gap:6px;font-size:12px}
+.event small em{font-style:normal;color:#5f463a;font-weight:bold}
+[data-style="4"] main{background:linear-gradient(160deg,#212040,#131522 40%)}
+[data-style="4"] #switch,[data-style="4"] nav,[data-style="4"] dialog{background:#1d1f31;border-color:#35354e}
+[data-style="4"] #switch a:not([aria-current]),[data-style="4"] nav button:not(.active){color:#b4b6d2}
+[data-style="4"] .logo,[data-style="4"] .day[aria-current]{background:#896bff;box-shadow:none}
+[data-style="4"] .active span,[data-style="4"] .today,[data-style="4"] header button{background:#353052!important;border-color:#52468d}
+[data-style="4"] .box,[data-style="4"] .stats,[data-style="4"] select{background:#202336;border-color:#343549}
+[data-style="4"] .day.now:not([aria-current]){box-shadow:inset 0 0 0 1px #967aff}
+[data-style="4"] .banner{background:#363259}
+[data-style="4"] .dot{background:#b8a7ff}
+[data-style="4"] .month{background:none;border:0;box-shadow:none;padding:0;gap:5px}
+[data-style="4"] .month small{margin:4px 0}
+[data-style="4"] .month .day{height:clamp(44px,6vh,54px);gap:6px}
+[data-style="4"] .month .day:not([aria-current]){background:#212439}
+.marks{display:flex;height:5px;gap:3px}
+.marks i,.key i{display:block;background:#a5a6ca;width:11px;height:4px;border-radius:3px}
+.marks .warm,.key .warm{background:#ffc16e}
+.marks .cool,.key .cool{background:#79deff}
+.key{display:flex;align-items:center;gap:8px;justify-content:center;font-size:12px;color:var(--sub);margin:14px 0 20px}
+.key i+span{margin-right:8px}
+.night .row{border:0;width:100%;background:#212439;border-radius:19px;padding:14px;margin-top:10px}
+.night .row .circle{border-radius:50%}
+[data-style="4"] .am{background:#433434;color:#ffc16e}
+[data-style="4"] .pm{background:#233d57;color:#81dfff}
+[data-style="4"] .am svg,[data-style="4"] .pm svg{color:inherit}
+.night h2{font-size:17px}
+[data-style="4"] .note{background:#42373d;color:#ffd491}
+@media(max-width:360px){.mine-line{gap:7px;padding-inline:8px}.agenda>button{gap:5px}.event{padding-left:9px}.event small{font-size:11px}.ticket h2{font-size:22px}.ticket{padding:17px}.weekhead h2{font-size:21px}.weekhead .flex{gap:3px}.night .row{padding:11px}.night .who{font-size:13px}}
+[data-style="4"] .weekhead button{background:#302d50;border-color:#555283}
+[data-style="4"] .agenda,[data-style="4"] .agenda>button{border-color:#32334d}
+[data-style="4"] .agenda .on{background:#342f5a}
+[data-style="4"] .agenda .stamp,[data-style="4"] .agenda .on .stamp b,[data-style="4"] .event small em{color:#c4b9ff}
+[data-style="4"] .event{background:none;color:inherit}
+[data-style="4"] .event.pm::before{background:#79deff}
+[data-style="4"] .event.am::before{background:#ffc16e}
+[data-style="4"] #status{color:#ffc16e}
+.team{border-color:#e4e9fb;border-radius:17px}
+.team .row{padding:13px 0}
+.team .detail,.hero .detail{flex-shrink:0}
+.team .who,.hero .who{max-width:unset;min-width:0}
+@media(max-width:365px){dialog{padding:12px}.hero .row{gap:6px}.hero .row .circle{width:30px;height:32px}.hero .row small{font-size:12px}}
 </style>
 <main>
 <header><div class="logo"></div><div><h1>ตารางเวรการเงิน</h1><div class="sub">รพร.นครไทย<span class="sample"></span></div></div><button class="circle" aria-label="เมนู" onclick="menu()"></button></header>
@@ -164,6 +264,76 @@ const shifts={
  'ช/บ':['เช้า + บ่าย','08:30 – 00:30','both','logo']
 }
 const meta=t=>Object.hasOwn(shifts,t)?shifts[t]:[t,'','other','cal']
+const params=new URLSearchParams(location.search)
+let design=Number(params.get('style'))
+if(![1,2,3,4].includes(design))design=2
+document.body.dataset.style=design
+function dayDetails(iso){
+ const detail=hero(false,new Date(iso+'T12:00:00'))
+ show('รายละเอียดเวร',detail)
+}
+function teamToday(){
+ return `<div class="heading"><h2>รวมเวรวันนี้</h2><button onclick="choose('${key(today)}',1)">ดูปฏิทิน ${icon('right',16)}</button></div><div class="box team">${hero(true,today)}</div>`
+}
+function personal(){
+ const people=staff(today)
+ if(!people.length)return '<div class="empty">ยังไม่มีตารางเวรเดือนนี้</div>'
+ if(!people.some(p=>p.name===person))person=entries(today)[0]?.name||people[0].name
+ let total=0,days=0
+ for(let d=first(today);month(d)===month(today);d=step(d,1)){
+  for(const e of entries(d,true))if(e.count>0){total+=e.count;days++}
+ }
+ const upcoming=[]
+ for(let n=0;n<=62&&upcoming.length<6;n++){
+  const d=step(today,n)
+  for(const e of entries(d,true))if(e.count>0)upcoming.push({d,e})
+ }
+ const head=`<div class="staff-choice"><label for="staff">เวรของฉัน</label><select id="staff" onchange="person=this.value;render()">${people.map(p=>`<option value="${esc(p.name)}" ${p.name===person?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`
+ const stats=`<div class="metrics"><div><b>${days}</b><small>วันขึ้นเวร</small></div><div><b>${total}</b><small>เวรใน${fmt(today,{month:'short'})}</small></div><div><b>${total*8}</b><small>ชั่วโมง</small></div></div>`
+ if(!upcoming.length)return head+stats+teamToday()+'<p class="empty">ไม่มีเวรวันนี้หรือใน 62 วันถัดไป</p>'
+ const {d,e}=upcoming.shift()
+ const [name,time,color,symbol]=meta(e.code)
+ const painting=`<svg viewBox="0 0 200 212" aria-hidden="true">
+ <defs><linearGradient id="sun" x2="0" y2="1"><stop stop-color="#fffed2"/><stop offset="1" stop-color="#ffbd5a"/></linearGradient><linearGradient id="hills"><stop stop-color="#5476e6" stop-opacity="0"/><stop offset="1" stop-color="#9fc9ff"/></linearGradient></defs>
+ <circle cx="143" cy="92" r="88" fill="#d5f1ff" opacity=".1"/><circle cx="143" cy="92" r="65" fill="#fff" opacity=".1"/><circle cx="143" cy="92" r="42" fill="url(#sun)"/>
+ <g fill="#fff" opacity=".85"><path d="M45 74q2-7 11-7a13 13 0 0 1 25-2q9-3 14 9z"/><path d="M145 52q3-7 11-7a17 17 0 0 1 32-2q10-1 15 9z"/></g>
+ <path fill="url(#hills)" d="M0 154Q28 107 67 122T154 116T200 99V212H0Z"/>
+ <path fill="#284fbd" d="M0 194Q65 140 107 151T200 132V212H0Z"/>
+ <path fill="#142f94" d="M42 213Q114 172 136 174T200 141V214Z"/>
+ <g fill="#132e87"><path id="fir" d="M172 170v-9h-11l6-11h-4l6-11h-3l8-18 8 18h-3l6 11h-4l6 11h-11v9z"/><use href="#fir" transform="translate(12 66) scale(.78)"/><use href="#fir" transform="translate(66 42) scale(.72)"/></g>
+ <path d="M81 100q5-2 9 4 0-6 7-7m-33-8q4-1 7 3 2-5 7-5" stroke="#203c9f" stroke-width="2" stroke-linecap="round" fill="none"/>
+ </svg>`
+ return head+`<button class="ticket" onclick="dayDetails('${key(d)}')">${painting}<span class="badge">${icon(symbol,18)}${key(d)===key(today)?'วันนี้':'เวรถัดไป'} · ${esc(name)}</span><h2>${fmt(d,{weekday:'short',day:'numeric',month:'short'})}</h2><p>${time}</p><span class="jump">ดูเวรประจำวัน ${icon('right',16)}</span></button>`+stats+teamToday()+`<div class="heading"><h2>เวรครั้งถัดไป</h2><button onclick="choose('${key(today)}',2)">ดูทั้งเดือน ${icon('right',16)}</button></div><div class="mine-list">${upcoming.map(({d,e})=>{
+  const [name,time,color,symbol]=meta(e.code)
+  return `<button class="mine-line" onclick="dayDetails('${key(d)}')"><span class="date"><b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span><span><b>${fmt(d,{weekday:'long'})}</b><small>${time}</small></span><span class="pill ${color}">${icon(symbol,16)}${esc(name)}</span>${icon('right',16)}</button>`
+ }).join('')||'<p class="empty">ยังไม่มีเวรครั้งถัดไป</p>'}</div>`
+}
+function agenda(){
+ const start=step(selected,-selected.getDay()), end=step(start,6)
+ const range=fmt(start,{day:'numeric',month:month(start)===month(end)?undefined:'short'})+' – '+fmt(end,{day:'numeric',month:'short',year:'numeric'})
+ let result=`<div class="weekhead"><h2>เวรประจำสัปดาห์</h2><div class="flex"><button class="today" onclick="choose('${key(today)}')">วันนี้</button><button aria-label="สัปดาห์ก่อน" onclick="move(-1)">${icon('left',18)}</button><button aria-label="สัปดาห์ถัดไป" onclick="move(1)">${icon('right',18)}</button></div></div><div class="ribbon"><button onclick="go(design===4?0:1)">${icon('cal',17)} ${range} ${icon('down',15)}</button><small>แตะวันเพื่อดูเวร</small></div><div class="agenda">`
+ for(let i=0;i<7;i++){
+  const d=step(start,i), now=key(today)===key(d)
+  result+=`<button class="${now?'on':''}" onclick="dayDetails('${key(d)}')"><span class="stamp"><b>${pad(d.getDate())}</b>${now?'วันนี้':fmt(d,{weekday:'short'})}</span><span class="events">${entries(d).map(e=>{
+   const [label,time,color,symbol]=meta(e.code)
+   return `<span class="event ${color}"><b>${esc(e.name)}</b><small>${icon(symbol,15)}<em>${esc(label)}</em>${time}</small></span>`
+  }).join('')||'<small>'+(rows(d).length?'ไม่ระบุเวร':'ยังไม่มีตารางเวร')+'</small>'}</span><span class="arrow">${icon('right',16)}</span></button>`
+ }
+ return result+'</div>'
+}
+function nightCalendar(){
+ const head=bar()+calendar()
+ const colors='<div class="key"><i class="warm"></i><span>เวรเช้า</span><i class="cool"></i><span>เวรบ่าย</span><i></i><span>อื่น ๆ</span></div>'
+ const details=hero(true)
+ return head+colors+'<div class="night"><h2>'+dateText(selected)+'</h2>'+details+'</div>'
+}
+function stripes(d){
+ const all=entries(d)
+ const has=c=>all.some(e=>e.code===c||e.code==='ช/บ')
+ const other=all.some(e=>!Object.hasOwn(shifts,e.code))
+ return '<span class="marks">'+(has('ช')?'<i class="warm"></i>':'')+(has('บ')?'<i class="cool"></i>':'')+(other?'<i></i>':'')+'</span>'
+}
+
 function example(){
  const db={types:['ช','บ','ช/บ','OFF','ลา'].map((name,i)=>({name,id:String(i),n:[1,1,2,0,0][i]})),months:{}}
  for(let j=-2;j<=2;j++){
@@ -171,7 +341,8 @@ function example(){
   const rows=db.months[month(base)]=['กานดา ใจดี','นภัสสร สุขใจ','วิภา แสงทอง','ชลธิชา มีสุข','อรทัย พูนผล'].map(name=>({name,days:{}}))
   for(let d=base;month(d)===month(base);d=step(d,1)){
    const n=Math.round((d-today)/86400000),i=(n+100)%5
-   if(n===0 || d.getDay()===0){rows[i].days[d.getDate()]='0';rows[(i+1)%5].days[d.getDate()]='1'}
+   if(n===0)rows[i].days[d.getDate()]='2'
+   else if(n===1 || d.getDay()===0){rows[i].days[d.getDate()]='0';rows[(i+1)%5].days[d.getDate()]='1'}
    else rows[(i+1)%5].days[d.getDate()]=d.getDay()===6||n===3?'2':n===2?'0':'1'
   }
  }
@@ -179,15 +350,33 @@ function example(){
 }
 const holiday2026={'01-01':'วันขึ้นปีใหม่','01-02':'วันหยุดพิเศษ','03-03':'วันมาฆบูชา','04-06':'วันจักรี','04-13':'วันสงกรานต์','04-14':'วันสงกรานต์','04-15':'วันสงกรานต์','05-04':'วันฉัตรมงคล','05-13':'วันพืชมงคล','05-31':'วันวิสาขบูชา','06-01':'ชดเชยวันวิสาขบูชา','06-03':'วันเฉลิมพระชนมพรรษาพระบรมราชินี','07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว','07-29':'วันอาสาฬหบูชา','07-30':'วันเข้าพรรษา','08-12':'วันแม่แห่งชาติ','10-13':'วันนวมินทรมหาราช','10-23':'วันปิยมหาราช','12-05':'วันชาติและวันพ่อแห่งชาติ','12-07':'ชดเชยวันชาติและวันพ่อแห่งชาติ','12-10':'วันรัฐธรรมนูญ','12-16':'วันหยุดราชการกรณีพิเศษ','12-31':'วันสิ้นปี'};
 const rows=d=>data.months[month(d)]||[]
+function staffKey(name){return String(name??'').normalize('NFC').trim().replace(/\s+/g,' ')}
+function staff(d){
+ return [...new Set(rows(d).map(p=>staffKey(p.name)))].map(name=>({name}))
+}
 function entries(d,individual=false){
- return rows(d).flatMap(p=>{
-  if(individual&&p.name!==person)return []
+ const standard=new Map(),extra=[]
+ for(const p of rows(d)){
+  const name=staffKey(p.name)
+  if(individual&&name!==person)continue
   const id=p.days?.[d.getDate()]
   const type=data.types.find(t=>t.id===id)
-  if(id==null||!type)return []
-  const code=String(type.name).trim(),count=Number(type.n)||0
-  return (individual||count>0||Object.hasOwn(shifts,code))?[{name:p.name,code,count}]:[]
- }).sort((a,b)=>['ช','ช/บ','บ'].indexOf(a.code)-['ช','ช/บ','บ'].indexOf(b.code))
+  if(id==null||!type)continue
+  const code=String(type.name).trim(), count=Number(type.n)||0
+  if(!Object.hasOwn(shifts,code)){
+   if(individual||count>0)extra.push({name,code,count})
+   continue
+  }
+  // Combine the same person's two shifts on this date without duplicating a precombined entry.
+  const prev=standard.get(name)
+  if(!prev)standard.set(name,{name,code,count})
+  else if(prev.code!=='ช/บ'&&prev.code!==code){
+   prev.code='ช/บ'
+   prev.count=code==='ช/บ'?count:prev.count+count
+  }
+ }
+ const order=['ช','ช/บ','บ']
+ return [...standard.values()].sort((a,b)=>order.indexOf(a.code)-order.indexOf(b.code)).concat(extra)
 }
 function show(title,content){
  $('#title').textContent=title
@@ -198,7 +387,7 @@ function menu(){
  show('ตารางเวรการเงิน',`<p>งานการเงินและบัญชี</p><p class="sub">โรงพยาบาลสมเด็จพระยุพราชนครไทย</p><a class="row" href="${full}">${icon('web')} เปิดเว็บเต็ม ${icon('right',17)}</a><div class="row sub">${demo?'กำลังแสดงข้อมูลตัวอย่าง ชื่อและเวรเป็นข้อมูลสมมติ':'หน้ามือถือสำหรับดูเวรเท่านั้น'}<br>เวรบ่ายสิ้นสุดเวลา 00:30 น. ของวันถัดไป</div>`)
 }
 function move(n){
- selected=tab===0?step(selected,n*7):first(selected,n)
+ selected=(design===4?tab===1:tab===0)?step(selected,n*7):first(selected,n)
  render()
 }
 function go(t){tab=t;render();window.scrollTo(0,0)}
@@ -213,7 +402,7 @@ function pick(){
  show('เลือกเดือน',months.map(m=>`<button class="row" onclick="choose('${m}-01')">${fmt(new Date(m+'-01T12:00:00'),{month:'long',year:'numeric'})}${month(selected)===m?' ✓':''}</button>`).join(''))
 }
 function day(d,week){
- return `<button class="day ${key(d)===key(today)?'now':''}" ${key(d)===key(selected)?'aria-current="date"':''} onclick="choose('${key(d)}')" aria-label="${dateText(d)}">${week?weekdays[d.getDay()]:''}<b>${d.getDate()}</b><i class="dot ${entries(d).length?'':'blank'}"></i></button>`
+ return `<button class="day ${key(d)===key(today)?'now':''}" ${key(d)===key(selected)?'aria-current="date"':''} onclick="choose('${key(d)}')" aria-label="${dateText(d)}">${week?weekdays[d.getDay()]:''}<b>${d.getDate()}</b>${design===4?stripes(d):'<i class="dot '+(entries(d).length?'':'blank')+'"></i>'}</button>`
 }
 function calendar(){
  const start=first(selected)
@@ -221,21 +410,22 @@ function calendar(){
  for(let d=start;month(d)===month(start);d=step(d,1))html+=day(d,false)
  return '<div class="grid month box">'+html+'</div>'
 }
-function hero(){
- const d=selected, k=key(d), all=entries(d)
+function hero(plain=false,d=selected){
+ const k=key(d), all=entries(d)
  const holiday=data.holidays?.[k]??(k.startsWith('2026-')?holiday2026[k.slice(5)]:null)??data.importedHolidays?.[k]??data.syncedHolidays?.[k]
- const codes=[...new Set(all.flatMap(e=>e.code==='ช/บ'?['ช','บ']:[e.code]))]
+ const codes=[...new Set(all.map(e=>e.code))]
  let content=codes.map(c=>{
   const [title,time,color,symbol]=meta(c)
-  const names=all.filter(e=>e.code===c||(e.code==='ช/บ'&&['ช','บ'].includes(c))).map(e=>esc(e.name)).join('<br>')
+  const names=all.filter(e=>e.code===c).map(e=>esc(e.name)).join('<br>')
   return `<div class="row"><div class="circle ${color}">${icon(symbol,24)}</div><div class="detail"><strong>${esc(title)}</strong><small>${time}</small></div><div class="who">${names}</div></div>`
  }).join('')
  if(!content)content='<p class="empty">'+(rows(d).length?'ไม่มีเวรที่ระบุในวันนี้':'ยังไม่มีตารางเวรเดือนนี้')+'</p>'
+ if(plain)return (holiday?'<p class="note">'+esc(holiday)+'</p>':'')+content
  return `<article class="box hero"><div class="banner">${$('#art').innerHTML}<h2>${key(today)===k?'เวรวันนี้':'เวรประจำวัน'}</h2><p>${dateText(d)}</p></div>${holiday?'<p class="note">'+esc(holiday)+'</p>':''}${content}</article>`
 }
 function item(d,e){
  const [label,time,color,symbol]=meta(e.code)
- return `<button class="row" onclick="choose('${key(d)}',0)"><span class="date"><b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span><span class="detail"><strong>${tab===2?fmt(d,{weekday:'long'}):esc(e.name)}</strong><small>${time||'ไม่มีเวร'}</small></span><span class="pill ${color}">${icon(symbol,16)}${esc(label)}</span><span class="arrow">${icon('right',16)}</span></button>`
+ return `<button class="row" onclick="dayDetails('${key(d)}')"><span class="date"><b>${d.getDate()}</b>${fmt(d,{month:'short'})}</span><span class="detail"><strong>${tab===2?fmt(d,{weekday:'long'}):esc(e.name)}</strong><small>${time||'ไม่มีเวร'}</small></span><span class="pill ${color}">${icon(symbol,16)}${esc(label)}</span><span class="arrow">${icon('right',16)}</span></button>`
 }
 function upcoming(){
  let result=[]
@@ -246,7 +436,7 @@ function upcoming(){
  return `<div class="heading"><h2>เวรถัดไป</h2><button onclick="go(1)">ดูปฏิทิน ${icon('right',16)}</button></div><div class="box list">${result.join('')||'<p class="empty">ยังไม่มีข้อมูลเวรใน 31 วันถัดไป</p>'}</div>`
 }
 function individual(){
- const people=rows(selected)
+ const people=staff(selected)
  if(!people.length)return '<div class="empty">ยังไม่มีตารางเวรเดือนนี้</div>'
  if(!people.some(p=>p.name===person))person=people[0].name
  let total=0,days=0,html=''
@@ -260,8 +450,11 @@ function individual(){
  return `<label for="staff" class="sub">เลือกเจ้าหน้าที่</label><select id="staff" onchange="person=this.value;render()">${people.map(p=>`<option value="${esc(p.name)}" ${p.name===person?'selected':''}>${esc(p.name)}</option>`).join('')}</select><div class="box stats"><div><b>${days}</b>วันขึ้นเวร</div><div><b>${total}</b>เวร</div><div><b>${total*8}</b>ชั่วโมง</div></div><div class="box list">${html||'<p class="empty">ไม่มีรายการในเดือนนี้</p>'}</div>`
 }
 function render(){
- $('nav').innerHTML=['หน้าหลัก','ปฏิทิน','เวรรายคน'].map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon(['home','cal','user'][i])}</span>${s}</button>`).join('')
+ $('nav').innerHTML=(design===4?['ปฏิทิน','สัปดาห์','เวรรายคน']:['หน้าหลัก','ปฏิทิน','เวรรายคน']).map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon((design===4?['cal','logo','user']:['home','cal','user'])[i])}</span>${s}</button>`).join('')
  if(!data)return
+ if(tab===0&&design===2){view.innerHTML=personal();return}
+ if((tab===0&&design===3)||(tab===1&&design===4)){view.innerHTML=agenda();return}
+ if(tab===0&&design===4){view.innerHTML=nightCalendar();return}
  const week='<div class="grid">'+Array.from({length:7},(_,i)=>day(step(selected,i-selected.getDay()),true)).join('')+'</div>'
  view.innerHTML=bar()+(tab===2?individual():(tab===1?calendar():week)+hero()+(tab===0?upcoming():''))
 }
