@@ -788,13 +788,15 @@ function syncInstallButton(){
  const done=isInstalled()
  button.disabled=done||prompting
  const label=done?'ติดตั้งตารางเวรแล้ว':prompting?'กำลังเปิดหน้าติดตั้ง…':'ติดตั้งตารางเวร'
- const note=done?'เปิดได้จากหน้าจอโฮม':'เพิ่มไอคอนบนหน้าจอโฮม'
+ const note=done?'เปิดได้จากหน้าจอโฮม':installEvent?'แตะแล้วยืนยันการติดตั้งบนเครื่อง':appleMobile?'เพิ่มผ่านเมนูแชร์ของ Safari':demo?'ดูวิธีเพิ่มไอคอนบนหน้าจอโฮม':'เพิ่มไอคอนบนหน้าจอโฮม'
  button.innerHTML=`<span class="app-mark">${icon('logo',28)}</span><span><strong>${label}</strong><small>${note}</small></span>${icon(done?'check':'install',22)}`
 }
 window.addEventListener('beforeinstallprompt',event=>{
  if(demo||appleMobile||isInstalled())return
  event.preventDefault()
  installEvent=event
+ // Chrome can make the native prompt available after the menu was opened.
+ if(modal.open && $('#android-install-slot'))showReadyInstall()
  syncInstallButton()
 })
 window.addEventListener('appinstalled',()=>{
@@ -804,21 +806,30 @@ window.addEventListener('appinstalled',()=>{
  syncInstallButton()
 })
 standalone.addEventListener?.('change',syncInstallButton)
+function showReadyInstall(){
+ const slot=$('#android-install-slot')
+ if(slot && installEvent && !isInstalled() && !$('#install-app')){
+  slot.innerHTML='<button id="install-app" class="install-entry" onclick="installApp()"></button>'
+  syncInstallButton()
+ }
+}
 function installGuide(platform,notice=''){
  const ios=platform==='ios'
  const steps=ios
  ?[`เปิดหน้าตารางเวรใน <b>Safari</b>`,`แตะปุ่ม <b>แชร์</b> ${icon('share',20)} ถ้าไม่เห็น ให้แตะปุ่มเพิ่มเติมก่อน`,`เลือก <b>เพิ่มไปยังหน้าจอโฮม</b> ${icon('plusSquare',18)}`,`ถ้ามีตัวเลือก <b>เปิดเป็นเว็บแอป</b> ให้เปิดไว้ แล้วแตะ <b>เพิ่ม</b>`]
  :[`เปิดหน้าตารางเวรใน <b>Chrome</b>`,`แตะเมนู <b>⋮</b> มุมขวาบนของ Chrome`,`เลือก <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>ติดตั้งแอป</b>`,`แตะ <b>ติดตั้ง</b> หรือ <b>สร้างทางลัด</b> แล้วทำตามคำแนะนำบนหน้าจอ`]
- const note=demo?'หน้านี้เป็นตัวอย่าง ให้ทำตามขั้นตอนบนเว็บตารางเวรจริง':ios?'ถ้าไม่พบเมนูเพิ่มไปยังหน้าจอโฮม ให้เลื่อนลงในเมนูแชร์แล้วเลือกแก้ไขการทำงาน':'ถ้าเปิดจาก LINE ให้เลือกเปิดใน Chrome ก่อน'
+ const note=demo?(ios?'หน้านี้เป็นตัวอย่าง ให้เปิดเว็บจริงใน Safari แล้วเพิ่มผ่านเมนูแชร์':'หน้านี้เป็นตัวอย่าง บนเว็บจริง หาก Chrome รองรับ ให้แตะ “ติดตั้งตารางเวร” แล้วยืนยันบนเครื่อง'):ios?'ถ้าไม่พบเมนูเพิ่มไปยังหน้าจอโฮม ให้เลื่อนลงในเมนูแชร์แล้วเลือกแก้ไขการทำงาน':'ถ้าเปิดจาก LINE ให้เลือกเปิดใน Chrome ก่อน'
  show('ติดตั้งตารางเวร',`<div id="install-guide">
  <div class="platforms" role="group" aria-label="เลือกอุปกรณ์">
  <button aria-pressed="${ios}" onclick="installGuide('ios')">iPhone / iPad</button>
  <button aria-pressed="${!ios}" onclick="installGuide('android')">Android</button></div>
  ${notice?'<p class="sub" role="status">'+esc(notice)+'</p>':''}
+ ${ios?'':'<div id="android-install-slot" aria-live="polite"></div>'}
  <ol class="install-steps">${steps.map(s=>'<li>'+s+'</li>').join('')}</ol>
  <div class="install-tip">${note}</div>
  <button class="install-back" onclick="menu()">${icon('left',16)} กลับไปที่เมนู</button></div>`)
  modal.scrollTop=0
+ showReadyInstall()
  $('#install-guide [aria-pressed=true]').focus({preventScroll:true})
 }
 async function installApp(){
@@ -829,9 +840,12 @@ async function installApp(){
  prompting=true
  syncInstallButton()
  try{
-  await event.prompt()
-  const choice=await event.userChoice
-  if(choice.outcome==='accepted' && modal.open && $('#install-app'))modal.close()
+  const result=await event.prompt()
+  const choice=result?.outcome?result:await event.userChoice
+  if(modal.open && $('#install-app')){
+   if(choice.outcome==='accepted')modal.close()
+   else if($('#android-install-slot'))installGuide('android')
+  }
  }catch{
   if(modal.open && $('#install-app')&&!isInstalled())installGuide('android','เปิดหน้าติดตั้งอัตโนมัติไม่ได้ ลองใช้เมนู Chrome ได้ครับ')
  }finally{
