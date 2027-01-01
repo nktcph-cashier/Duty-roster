@@ -365,8 +365,13 @@ body[data-style="4"]{--accent:#7053e1;--teal:#b8a7ff;--ink:#fbfaff;--sub:#b1b2cc
 .safari-help{display:block;line-height:1.5;color:#516281}
 .safari-help b{color:#203d7b}
 /* Mobile floating swap calendar */
-nav #mobileSwapOpen:disabled{opacity:.45;cursor:not-allowed}
-#mobileSwapDialog{width:min(96vw,480px);max-height:94dvh;padding:14px;border-radius:21px;overflow:auto;background:#fff}
+nav #mobileSwapOpen{touch-action:manipulation}
+#mobileSwapDialog [hidden],#mobileSwapBackdrop[hidden]{display:none!important}
+#mobileSwapWaiting{padding:20px 10px;text-align:center;color:var(--sub);font-size:14px;line-height:1.6}
+#mobileSwapDialog[data-fallback][open]{display:block;position:fixed;z-index:10001;top:50%;left:50%;margin:0;transform:translate(-50%,-50%);max-height:90vh}
+#mobileSwapBackdrop{position:fixed;inset:0;z-index:10000;background:#0c263c99}
+.ms-hint{font-size:11px;color:var(--sub);margin:4px 0 1px;line-height:1.4}
+#mobileSwapDialog{width:min(96vw,480px);max-height:94vh;max-height:94dvh;padding:14px;border-radius:21px;overflow:auto;background:#fff}
 #mobileSwapDialog::backdrop{background:#0c263c99;backdrop-filter:blur(2px)}
 .ms-header{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
 .ms-header h2{font-size:21px;color:var(--ink)}#mobileSwapMonth{width:auto;max-width:61%;padding:7px;font-size:13px;border:1px solid #d7e2ea;border-radius:10px;background:#f5f8fb}
@@ -407,16 +412,21 @@ nav #mobileSwapOpen:disabled{opacity:.45;cursor:not-allowed}
 </main>
 <nav aria-label="เมนูหลัก"></nav>
 <dialog aria-labelledby="title"><div class="heading"><h2 id="title"></h2><button class="circle" aria-label="ปิด" onclick="modal.close()"></button></div><div id="content"></div></dialog>
+<div id="mobileSwapBackdrop" hidden aria-hidden="true"></div>
 <dialog id="mobileSwapDialog" aria-labelledby="mobileSwapTitle">
- <div class="ms-header"><h2 id="mobileSwapTitle">สลับเวร</h2><select id="mobileSwapMonth" aria-label="เลือกเดือน"></select></div>
+ <div class="ms-header"><h2 id="mobileSwapTitle">สลับเวร</h2><select id="mobileSwapMonth" aria-label="เลือกเดือน" hidden></select></div>
+ <div id="mobileSwapWaiting" role="status" aria-live="polite">กำลังโหลดตารางเวร…</div>
+ <div id="mobileSwapContent" hidden>
  <div class="ms-tabs">
   <button type="button" id="mobileSwapSlot1" aria-pressed="true"><strong>เวรที่ 1</strong><small id="mobileSwapPick1">ยังไม่ได้เลือก</small></button>
   <span aria-hidden="true">⇄</span>
   <button type="button" id="mobileSwapSlot2" aria-pressed="false"><strong>เวรที่ 2</strong><small id="mobileSwapPick2">ยังไม่ได้เลือก</small></button>
  </div>
  <label id="mobileSwapStaffLabel" for="mobileSwapStaff">เจ้าหน้าที่</label><select id="mobileSwapStaff"></select>
+ <p class="ms-hint">เลือกชื่อเจ้าหน้าที่ก่อน แล้วแตะวันที่ในปฏิทิน</p>
  <div id="mobileSwapCalendar" role="group" aria-label="ปฏิทินเลือกวันที่"></div>
  <div class="ms-preview" aria-live="polite"><strong id="mobileSwapPreview1"></strong><small id="mobileSwapPreview2"></small></div>
+ </div>
  <div class="ms-footer"><p id="mobileSwapStatus" role="status" aria-live="polite"></p><div class="ms-actions"><button type="button" id="mobileSwapCancel">ยกเลิก</button><button type="button" id="mobileSwapReset">ล้างที่เลือก</button><button type="button" id="mobileSwapApply">ยืนยันสลับเวร</button><button type="button" id="mobileSwapSave">บันทึกเวร</button></div></div>
 </dialog>
 <template id="art">
@@ -1108,7 +1118,7 @@ function individual(){
 }
 // Mobile swap uses the same Firebase record/revision as the desktop. A draft never writes.
 let mobileRosterRef=null,mobileRosterAuth=null,mobileCloudRecord=null,mobileOnline=false;
-let mobileSwap=null,mobileSwapSaving=false;
+let mobileSwap=null,mobileSwapSaving=false,mobileSwapLoadFailed=false;
 const mobileSwapDialog=$('#mobileSwapDialog');
 const mobileClone=v=>JSON.parse(JSON.stringify(v));
 function decodeMobileRoster(v){
@@ -1121,7 +1131,7 @@ function receiveMobileRoster(v){
  const next=decodeMobileRoster(v);
  if(mobileCloudRecord&&v.rev<mobileCloudRecord.rev)return;
  mobileCloudRecord={rev:v.rev,payload:v.payload};
- data=next;render();updateMobileSwapUI();
+ data=next;mobileSwapLoadFailed=false;render();updateMobileSwapUI();
 }
 function mobileSwapMonths(){
  return Object.keys(data?.months||{}).filter(m=>/^\d{4}-(0[1-9]|1[0-2])$/.test(m)&&m>=month(now())&&Array.isArray(data.months[m])&&data.months[m].length>0&&data.months[m].every(p=>p&&typeof p.name==='string'&&p.days&&typeof p.days==='object'&&!Array.isArray(p.days))).sort();
@@ -1163,21 +1173,59 @@ function makeMobileSwapDraft(m){
  const rows=mobileClone(data.months[m]);
  return {month:m,base:mobileClone(rows),rows,types:mobileClone(data.types),rev:mobileCloudRecord?.rev,payload:mobileCloudRecord?.payload,staff:[null,null],picks:[null,null],slot:0,last:'',error:''};
 }
-function openMobileSwap(){
- if(!data)return;
- if(mobileSwapDialog.open)return;
+function mobileSwapIsOpen(){
+ return mobileSwapDialog.open===true||mobileSwapDialog.hasAttribute('open');
+}
+function showMobileSwapCard(){
+ if(mobileSwapIsOpen())return;
+ try{
+  if(typeof mobileSwapDialog.showModal==='function'){mobileSwapDialog.showModal();return;}
+ }catch(e){console.warn('Mobile swap dialog fallback',e);}
+ mobileSwapDialog.setAttribute('data-fallback','');
+ mobileSwapDialog.setAttribute('open','');
+ $('#mobileSwapBackdrop').hidden=false;
+}
+function closeMobileSwapCard(){
+ if(mobileSwapDialog.hasAttribute('data-fallback')){
+  mobileSwapDialog.removeAttribute('open');mobileSwapDialog.removeAttribute('data-fallback');
+  $('#mobileSwapBackdrop').hidden=true;
+ }else if(mobileSwapIsOpen()&&typeof mobileSwapDialog.close==='function')mobileSwapDialog.close();
+}
+function setMobileSwapWaiting(message){
+ const waiting=$('#mobileSwapWaiting');
+ waiting.hidden=false;if(waiting.textContent!==message)waiting.textContent=message;
+ $('#mobileSwapContent').hidden=true;$('#mobileSwapMonth').hidden=true;
+ $('#mobileSwapStatus').textContent='';
+ for(const id of ['mobileSwapReset','mobileSwapApply','mobileSwapSave']){
+  $('#'+id).hidden=true;$('#'+id).disabled=true;
+ }
+ $('#mobileSwapCancel').textContent='ปิด';$('#mobileSwapCancel').disabled=false;
+}
+function tryStartMobileSwap(){
+ if(!mobileSwapIsOpen()||mobileSwap)return;
+ if(!data){setMobileSwapWaiting(mobileSwapLoadFailed?'โหลดตารางเวรไม่สำเร็จ • ตรวจสอบอินเทอร์เน็ตแล้วเปิดหน้าเว็บใหม่':'กำลังโหลดตารางเวร… กรุณารอสักครู่');return;}
  if(!demo&&(!mobileOnline||!mobileRosterRef||!mobileRosterAuth?.currentUser||!mobileCloudRecord)){
-  show('สลับเวร','<p class="note">ยังไม่เชื่อมต่อ Firebase กรุณารอให้ตารางเวรโหลดสำเร็จก่อน</p>');return;
+  setMobileSwapWaiting('กำลังเชื่อมต่อ Firebase… หากออฟไลน์ กรุณาตรวจสอบอินเทอร์เน็ต');return;
  }
  const months=mobileSwapMonths();
- if(!months.length){show('สลับเวร','<p class="note">ยังไม่มีตารางเวรเดือนปัจจุบันหรือเดือนถัดไป • เดือนย้อนหลังอ่านอย่างเดียว</p>');return;}
+ if(!months.length){setMobileSwapWaiting('ยังไม่มีตารางเวรเดือนปัจจุบันหรือเดือนถัดไป • เดือนย้อนหลังอ่านอย่างเดียว');return;}
  const m=months.includes(month(selected))?month(selected):months.includes(month(now()))?month(now()):months[0];
  mobileSwap=makeMobileSwapDraft(m);
  const select=$('#mobileSwapMonth');select.replaceChildren();
  for(const k of months){const opt=document.createElement('option');opt.value=k;opt.textContent=fmt(new Date(k+'-01T12:00:00'),{month:'long',year:'numeric'});select.append(opt);}
- select.value=m;
- if(modal.open)modal.close();
- mobileSwapDialog.showModal();drawMobileSwap();
+ select.value=m;select.hidden=false;
+ $('#mobileSwapWaiting').hidden=true;$('#mobileSwapContent').hidden=false;
+ for(const id of ['mobileSwapReset','mobileSwapApply','mobileSwapSave'])$('#'+id).hidden=false;
+ $('#mobileSwapCancel').textContent='ยกเลิก';
+ drawMobileSwap();
+}
+function openMobileSwap(){
+ if(mobileSwapIsOpen())return;
+ if(modal.open&&typeof modal.close==='function')modal.close();
+ mobileSwap=null;
+ setMobileSwapWaiting('กำลังโหลดตารางเวร… กรุณารอสักครู่');
+ showMobileSwapCard();
+ tryStartMobileSwap();
 }
 function changeMobileSwapMonth(m){
  if(!mobileSwap||!mobileSwapCanEdit()||!mobileSwapMonths().includes(m)){$('#mobileSwapMonth').value=mobileSwap?.month||'';return;}
@@ -1205,7 +1253,7 @@ function chooseMobileSwapDay(day){
  drawMobileSwap();
 }
 function drawMobileSwap(){
- if(!mobileSwap||!mobileSwapDialog.open)return;
+ if(!mobileSwap||!mobileSwapIsOpen())return;
  const slot=mobileSwap.slot,i=mobileSwap.staff[slot],staffSelect=$('#mobileSwapStaff');
  staffSelect.replaceChildren();
  const opt=document.createElement('option');opt.value='';opt.textContent='เลือกชื่อเจ้าหน้าที่';staffSelect.append(opt);
@@ -1233,7 +1281,8 @@ function drawMobileSwap(){
  updateMobileSwapUI();
 }
 function updateMobileSwapUI(){
- if(!mobileSwap||!mobileSwapDialog.open)return;
+ if(!mobileSwapIsOpen())return;
+ if(!mobileSwap){tryStartMobileSwap();return;}
  const can=mobileSwapCanEdit(),[a,b]=mobileSwap.picks,n=mobileSwapChanges().length;
  for(let slot=0;slot<2;slot++){
   const btn=$('#mobileSwapSlot'+(slot+1));btn.setAttribute('aria-pressed',String(mobileSwap.slot===slot));btn.disabled=!can;
@@ -1277,7 +1326,7 @@ function applyMobileSwap(){
 function cancelMobileSwap(){
  if(mobileSwapSaving)return;
  if(mobileSwapChanges().length&&!confirm('ยกเลิกการสลับเวรที่ยังไม่ได้บันทึก ใช่หรือไม่?'))return;
- mobileSwap=null;if(mobileSwapDialog.open)mobileSwapDialog.close();
+ mobileSwap=null;closeMobileSwapCard();
 }
 function commitMobileSwapRecord(old,draft,changes,uid,timestamp){
  // The transaction may retry. Accept only the exact record originally inspected,
@@ -1300,7 +1349,7 @@ async function saveMobileSwap(){
  const draft=mobileSwap,changes=mobileSwapChanges(draft);
  if(!mobileSwapCanEdit()||draft.picks.some(Boolean)||!changes.length)return false;
  if(demo){
-  data.months[draft.month]=mobileClone(draft.rows);mobileSwap=null;mobileSwapDialog.close();render();$('#status').textContent='บันทึกตัวอย่างแล้ว • ไม่ได้ส่ง Firebase';return true;
+  data.months[draft.month]=mobileClone(draft.rows);mobileSwap=null;closeMobileSwapCard();render();$('#status').textContent='บันทึกตัวอย่างแล้ว • ไม่ได้ส่ง Firebase';return true;
  }
  if(!confirm('ยืนยันบันทึกการสลับเวร '+changes.length+' ช่องลง Firebase ใช่หรือไม่?'))return false;
  if(!mobileSwapCanEdit())return false;
@@ -1309,7 +1358,7 @@ async function saveMobileSwap(){
   const uid=mobileRosterAuth.currentUser.uid;
   const result=await mobileRosterRef.transaction(old=>commitMobileSwapRecord(old,draft,changes,uid,firebase.database.ServerValue.TIMESTAMP),undefined,false);
   if(!result.committed){draft.error='บันทึกไม่สำเร็จ • ข้อมูลถูกแก้หรือเดือนถูกล็อก กรุณายกเลิกและเปิดใหม่';return false;}
-  mobileSwap=null;mobileSwapDialog.close();
+  mobileSwap=null;closeMobileSwapCard();
   try{receiveMobileRoster(result.snapshot.val());$('#status').textContent='บันทึกการสลับเวรสำเร็จ';}
   catch{ $('#status').textContent='Firebase ยืนยันการบันทึกแล้ว • กรุณารีเฟรชเพื่อดูตารางล่าสุด'; }
   return true;
@@ -1328,7 +1377,7 @@ mobileSwapDialog.addEventListener('cancel',e=>{e.preventDefault();cancelMobileSw
 window.addEventListener('beforeunload',e=>{if(mobileSwapSaving||mobileSwapChanges().length){e.preventDefault();e.returnValue='';}});
 
 function render(){
- $('nav').innerHTML=(design===4?['ปฏิทิน','สัปดาห์','เวรรายคน']:['หน้าหลัก','ปฏิทิน','เวรรายคน']).map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon((design===4?['cal','logo','user']:['home','cal','user'])[i])}</span>${s}</button>`).join('')+ '<button id="mobileSwapOpen" onclick="openMobileSwap()" '+(!data?'disabled':'')+'><span>'+icon('swap')+'</span>สลับเวร</button>'
+ $('nav').innerHTML=(design===4?['ปฏิทิน','สัปดาห์','เวรรายคน']:['หน้าหลัก','ปฏิทิน','เวรรายคน']).map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon((design===4?['cal','logo','user']:['home','cal','user'])[i])}</span>${s}</button>`).join('')+ '<button type="button" id="mobileSwapOpen" onclick="openMobileSwap()"><span>'+icon('swap')+'</span>สลับเวร</button>'
  if(!data)return
  if(tab===0&&design===2){view.innerHTML=home()
   fitNames();updateClock(Date.now());refreshArt();return}
@@ -1338,7 +1387,7 @@ function render(){
  view.innerHTML=bar()+(tab===2?individual():(tab===1?calendar():week)+hero()+(tab===0?upcoming():''))
 }
 function fail(){
- data=null;mobileCloudRecord=null;mobileOnline=false;updateMobileSwapUI();const swapOpen=$('#mobileSwapOpen');if(swapOpen)swapOpen.disabled=true;
+ data=null;mobileCloudRecord=null;mobileSwapLoadFailed=true;updateMobileSwapUI();
  view.innerHTML='<div class="empty">โหลดตารางเวรไม่สำเร็จ<br><button class="link" onclick="location.reload()">ลองอีกครั้ง</button></div>'
  $('#status').textContent=''
 }
@@ -1374,7 +1423,7 @@ const cfg={apiKey:'AIzaSyBQ9iR9isHkzoZdYZp7F03ta7YnRcG2nRI',authDomain:'duty-ros
 if(demo){$('.sample').textContent='• ข้อมูลตัวอย่าง';data=example()}else connect()
 render()
 function tick(){
- if(mobileSwapDialog.open)updateMobileSwapUI();
+ if(mobileSwapIsOpen())updateMobileSwapUI();
  const instant=Date.now()
  const day=dayInThailand.format(instant)
  if(day!==key(today)){
@@ -1400,7 +1449,7 @@ let mobileHolidayBusy=false;
 async function mobileHolidaySync(){
  if(!data||data.autoHoliday===false||mobileHolidayBusy||Date.now()-holidayLastRequest<HOLIDAY_SYNC_INTERVAL)return;
  mobileHolidayBusy=true;
- try{await dutyHolidayRefresh();if(data)render();if(mobileSwapDialog.open)drawMobileSwap();}finally{mobileHolidayBusy=false;}
+ try{await dutyHolidayRefresh();if(data)render();if(mobileSwapIsOpen())drawMobileSwap();}finally{mobileHolidayBusy=false;}
 }
 mobileHolidaySync();
 setInterval(()=>{if(!document.hidden)mobileHolidaySync();},HOLIDAY_SYNC_INTERVAL);
