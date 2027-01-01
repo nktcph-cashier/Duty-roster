@@ -425,7 +425,7 @@ nav #mobileSwapOpen{touch-action:manipulation}
  <label id="mobileSwapStaffLabel" for="mobileSwapStaff">เจ้าหน้าที่</label><select id="mobileSwapStaff"></select>
  <p class="ms-hint">เลือกชื่อเจ้าหน้าที่ก่อน แล้วแตะวันที่ในปฏิทิน</p>
  <div id="mobileSwapCalendar" role="group" aria-label="ปฏิทินเลือกวันที่"></div>
- <div class="ms-preview" aria-live="polite"><strong id="mobileSwapPreview1"></strong><small id="mobileSwapPreview2"></small></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;padding:8px 0"><label>เวรที่ 1 <select id="uShift1"><option value="1">ช</option><option value="2">บ</option><option value="3">ช/บ</option></select></label><label>เวรที่ 2 <select id="uShift2"><option value="0">รับเวรอย่างเดียว</option><option value="1">ช</option><option value="2">บ</option><option value="3">ช/บ</option></select></label></div><div class="ms-preview" aria-live="polite"><strong id="mobileSwapPreview1"></strong><small id="mobileSwapPreview2"></small></div>
  </div>
  <div class="ms-footer"><p id="mobileSwapStatus" role="status" aria-live="polite"></p><div class="ms-actions"><button type="button" id="mobileSwapCancel">ยกเลิก</button><button type="button" id="mobileSwapReset">ล้างที่เลือก</button><button type="button" id="mobileSwapApply">ยืนยันสลับเวร</button><button type="button" id="mobileSwapSave">บันทึกเวร</button></div></div>
 </dialog>
@@ -1299,9 +1299,9 @@ function updateMobileSwapUI(){
  $('#mobileSwapSave').disabled=!can||!n||mobileSwap.picks.some(Boolean);
  $('#mobileSwapCancel').disabled=mobileSwapSaving;
  if(a&&b){
-  const x=mobilePickType(a)?.name||'ว่าง',y=mobilePickType(b)?.name||'ว่าง';
-  $('#mobileSwapPreview1').textContent=mobileSwap.rows[a.i].name+' • วันที่ '+a.d+': '+x+' → '+y;
-  $('#mobileSwapPreview2').textContent=mobileSwap.rows[b.i].name+' • วันที่ '+b.d+': '+y+' → '+x;
+ const plan=currentUnifiedPlan();$('#mobileSwapApply').disabled=$('#mobileSwapApply').disabled||!!plan.error;
+ $('#mobileSwapPreview1').textContent=plan.error||plan.changes.map(c=>mobileSwap.rows[c.i].name+' วันที่ '+c.d+' → '+c.name).join(' • ');
+ $('#mobileSwapPreview2').textContent='';
  }else{
   $('#mobileSwapPreview1').textContent=mobileSwap.last||'เลือกชื่อและวันที่ของทั้งสองเวร';
   $('#mobileSwapPreview2').textContent='';
@@ -1313,15 +1313,27 @@ function updateMobileSwapUI(){
   demo?'โหมดตัวอย่าง • ไม่บันทึก Firebase':
   n?'มีการเปลี่ยนแปลง '+n+' ช่อง • ยังไม่ได้บันทึก':'ยังไม่ได้แก้ไขตารางเวร');
 }
+function unifiedPlan(rows,types,a,b,sa,sb){
+ if(!a||!b||a.i===b.i)return {error:'เลือกเจ้าหน้าที่ต่างคนกัน'};
+ const mask=id=>{if(id==null||id==='')return 0;const t=types.find(t=>t.id===id);return ({'ช':1,'บ':2,'ช/บ':3})[String(t?.name||'').trim()]??-1;};
+ const cells=new Map();
+ const cell=(i,d)=>{const k=i+':'+d;if(!cells.has(k))cells.set(k,{i,d,v:mask(rows[i].days[d])});return cells.get(k);};
+ const A=cell(a.i,a.d),B=cell(b.i,b.d),C=cell(b.i,a.d),D=cell(a.i,b.d);
+ if([A,B,C,D].some(c=>c.v<0 && (c===A||c===C||sb)))return {error:'มีวันลา/OFF หรือประเภทเวรที่ไม่รองรับ'};
+ if(!sa||(A.v&sa)!==sa||(sb&&(B.v&sb)!==sb))return {error:'เลือกช่วงเวรที่มีอยู่จริง'};
+ if(!sb&&a.d!==b.d)return {error:'กรณีรับเวรอย่างเดียว ให้เลือกวันเดียวกัน'};
+ A.v&=~sa;if(sb)B.v&=~sb;
+ if((C.v&sa)||(sb&&(D.v&sb)))return {error:'ช่วงเวรซ้ำกับเวรเดิม'};
+ C.v|=sa;if(sb)D.v|=sb;
+ const changes=[];for(const c of cells.values()){if(c.v<0)continue;const name=['','ช','บ','ช/บ'][c.v];const t=types.find(t=>String(t.name).trim()===name);if(c.v&&!t)return {error:'ไม่พบประเภทเวร '+name+' ในการตั้งค่า'};const value=c.v?t.id:null;if((rows[c.i].days[c.d]??null)!==value)changes.push({...c,value,name:name||'ว่าง'});}
+ return changes.length?{changes}:{error:'ไม่มีการเปลี่ยนแปลง'};
+}
+function currentUnifiedPlan(){return unifiedPlan(mobileSwap.rows,mobileSwap.types,...mobileSwap.picks,Number($('#uShift1').value),Number($('#uShift2').value));}
 function applyMobileSwap(){
  if(!mobileSwapCanEdit())return false;
- const [a,b]=mobileSwap.picks;
- if(!a||!b||mobileSwapSame(a,b)||!mobileSwapDateValid(a.i,a.d)||!mobileSwapDateValid(b.i,b.d))return false;
- const A=mobileSwap.rows[a.i].days,B=mobileSwap.rows[b.i].days,x=A[a.d],y=B[b.d];
- if(y==null||y==='')delete A[a.d];else A[a.d]=y;
- if(x==null||x==='')delete B[b.d];else B[b.d]=x;
- mobileSwap.last=(x??null)===(y??null)?'เวรทั้งสองเป็นประเภทเดียวกัน • ไม่มีการเปลี่ยนแปลง':'สลับเวรในแบบร่างแล้ว • กดบันทึกเวรเพื่อยืนยัน';
- mobileSwap.picks=[null,null];mobileSwap.slot=0;mobileSwap.error='';drawMobileSwap();return true;
+ const plan=currentUnifiedPlan();if(plan.error){alert(plan.error);return false;}
+ for(const c of plan.changes){const days=mobileSwap.rows[c.i].days;if(c.value===null)delete days[c.d];else days[c.d]=c.value;}
+ mobileSwap.picks=[null,null];mobileSwap.last='สลับเวรแล้ว • กดบันทึกเวร';mobileSwap.slot=0;mobileSwap.error="";drawMobileSwap();return true;
 }
 function cancelMobileSwap(){
  if(mobileSwapSaving)return;
@@ -1371,6 +1383,7 @@ $('#mobileSwapSlot1').onclick=()=>selectMobileSwapSlot(0);
 $('#mobileSwapSlot2').onclick=()=>selectMobileSwapSlot(1);
 $('#mobileSwapReset').onclick=()=>{if(mobileSwapCanEdit()){mobileSwap.picks=[null,null];mobileSwap.slot=0;mobileSwap.error='';drawMobileSwap();}};
 $('#mobileSwapApply').onclick=applyMobileSwap;
+$('#uShift1').onchange=updateMobileSwapUI;$('#uShift2').onchange=updateMobileSwapUI;
 $('#mobileSwapSave').onclick=saveMobileSwap;
 $('#mobileSwapCancel').onclick=cancelMobileSwap;
 mobileSwapDialog.addEventListener('cancel',e=>{e.preventDefault();cancelMobileSwap();});

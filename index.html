@@ -454,7 +454,7 @@ body #swapCalendarDialog #swapApply:disabled,body #swapCalendarDialog #swapCalen
   <div class="swap-center-arrow" aria-hidden="true">⇄</div>
   <section class="swap-side second" aria-labelledby="swapSide2"><h4 id="swapSide2">เวรที่ 2</h4><label for="swapStaff2">เจ้าหน้าที่</label><select id="swapStaff2"></select><div id="swapCalendar2" class="swap-calendar" role="group" aria-label="ปฏิทินเวรที่ 2"></div><div id="swapSelected2" class="swap-selected-label"></div></section>
  </div>
- <div class="swap-preview" aria-live="polite"><strong id="swapPreview1"></strong><span id="swapPreview2"></span></div>
+ <div style="display:flex;gap:12px;flex-wrap:wrap;padding:8px 0"><label>เวรที่ 1 <select id="uShift1"><option value="1">ช</option><option value="2">บ</option><option value="3">ช/บ</option></select></label><label>เวรที่ 2 <select id="uShift2"><option value="0">รับเวรอย่างเดียว</option><option value="1">ช</option><option value="2">บ</option><option value="3">ช/บ</option></select></label></div><div class="swap-preview" aria-live="polite"><strong id="swapPreview1"></strong><span id="swapPreview2"></span></div>
  <div class="swap-card-footer">
   <span id="swapCalendarStatus" role="status" aria-live="polite"></span>
   <div class="swap-footer-actions"><button type="button" id="swapCalendarCancel">ยกเลิก</button><button type="button" id="swapReset">ล้างที่เลือก</button><button type="button" id="swapApply">ยืนยันสลับเวร</button><button type="button" id="swapCalendarSave" class="primary">บันทึกเวร</button></div>
@@ -905,9 +905,9 @@ function updateSwapCalendarControls(){
   });
  }
  if(a&&b){
-  const x=swapCurrentType(a)?.name||'ว่าง',y=swapCurrentType(b)?.name||'ว่าง';
-  $('swapPreview1').textContent=rosterDraft.rows[a.i].name+' • วันที่ '+a.d+': '+x+' → '+y;
-  $('swapPreview2').textContent=rosterDraft.rows[b.i].name+' • วันที่ '+b.d+': '+y+' → '+x;
+ const plan=currentUnifiedPlan();$('swapApply').disabled=$('swapApply').disabled||!!plan.error;
+ $('swapPreview1').textContent=plan.error||plan.changes.map(c=>rosterDraft.rows[c.i].name+' วันที่ '+c.d+' → '+c.name).join(' • ');
+ $('swapPreview2').textContent='';
  }else{
   $('swapPreview1').textContent=rosterDraft.lastSwap||'เลือกชื่อและวันที่ให้ครบทั้งสองฝั่ง';
   $('swapPreview2').textContent='';
@@ -968,16 +968,27 @@ function changeSwapStaff(slot,value){
  render();drawSwapCalendars();
 }
 
+function unifiedPlan(rows,types,a,b,sa,sb){
+ if(!a||!b||a.i===b.i)return {error:'เลือกเจ้าหน้าที่ต่างคนกัน'};
+ const mask=id=>{if(id==null||id==='')return 0;const t=types.find(t=>t.id===id);return ({'ช':1,'บ':2,'ช/บ':3})[String(t?.name||'').trim()]??-1;};
+ const cells=new Map();
+ const cell=(i,d)=>{const k=i+':'+d;if(!cells.has(k))cells.set(k,{i,d,v:mask(rows[i].days[d])});return cells.get(k);};
+ const A=cell(a.i,a.d),B=cell(b.i,b.d),C=cell(b.i,a.d),D=cell(a.i,b.d);
+ if([A,B,C,D].some(c=>c.v<0 && (c===A||c===C||sb)))return {error:'มีวันลา/OFF หรือประเภทเวรที่ไม่รองรับ'};
+ if(!sa||(A.v&sa)!==sa||(sb&&(B.v&sb)!==sb))return {error:'เลือกช่วงเวรที่มีอยู่จริง'};
+ if(!sb&&a.d!==b.d)return {error:'กรณีรับเวรอย่างเดียว ให้เลือกวันเดียวกัน'};
+ A.v&=~sa;if(sb)B.v&=~sb;
+ if((C.v&sa)||(sb&&(D.v&sb)))return {error:'ช่วงเวรซ้ำกับเวรเดิม'};
+ C.v|=sa;if(sb)D.v|=sb;
+ const changes=[];for(const c of cells.values()){if(c.v<0)continue;const name=['','ช','บ','ช/บ'][c.v];const t=types.find(t=>String(t.name).trim()===name);if(c.v&&!t)return {error:'ไม่พบประเภทเวร '+name+' ในการตั้งค่า'};const value=c.v?t.id:null;if((rows[c.i].days[c.d]??null)!==value)changes.push({...c,value,name:name||'ว่าง'});}
+ return changes.length?{changes}:{error:'ไม่มีการเปลี่ยนแปลง'};
+}
+function currentUnifiedPlan(){return unifiedPlan(rosterDraft.rows,rosterTypes(),...rosterDraft.picks,Number($('uShift1').value),Number($('uShift2').value));}
 function applyRosterSwap(){
- if(rosterDraft?.mode!=='swap'||!rosterDraftValid())return false;
- const [a,b]=rosterDraft.picks;
- if(!a||!b||swapSame(a,b)||!rosterCellValid(a.i,a.d)||!rosterCellValid(b.i,b.d))return false;
- const A=rosterDraft.rows[a.i].days,B=rosterDraft.rows[b.i].days;
- const x=A[a.d],y=B[b.d];
- rosterDraft.lastSwap=(x??null)===(y??null)?'สองช่องเป็นเวรประเภทเดียวกัน • ไม่มีการเปลี่ยนแปลง':'สลับเวรในแบบร่างแล้ว • กดบันทึกเวรเพื่อยืนยัน';
- if(y==null||y==='')delete A[a.d];else A[a.d]=y;
- if(x==null||x==='')delete B[b.d];else B[b.d]=x;
- rosterDraft.picks=[null,null];render();drawSwapCalendars();return true;
+ if(!rosterDraft?.mode==='swap'&&rosterDraftValid())return false;
+ const plan=currentUnifiedPlan();if(plan.error){alert(plan.error);return false;}
+ for(const c of plan.changes){const days=rosterDraft.rows[c.i].days;if(c.value===null)delete days[c.d];else days[c.d]=c.value;}
+ rosterDraft.picks=[null,null];rosterDraft.lastSwap='สลับเวรแล้ว • กดบันทึกเวร';render();drawSwapCalendars();return true;
 }
 function finishRosterDraft(){
  if(!rosterDraft)return;
@@ -1019,6 +1030,7 @@ $('rosterCancel').onclick=cancelRosterDraft;
 $('swapStaff1').onchange=e=>changeSwapStaff(0,e.target.value);
 $('swapStaff2').onchange=e=>changeSwapStaff(1,e.target.value);
 $('swapApply').onclick=applyRosterSwap;
+$('uShift1').onchange=updateSwapCalendarControls;$('uShift2').onchange=updateSwapCalendarControls;
 $('swapReset').onclick=()=>{if(rosterDraft?.mode==='swap'){rosterDraft.picks=[null,null];render();drawSwapCalendars();}};
 $('swapCalendarCancel').onclick=cancelRosterDraft;
 $('swapCalendarSave').onclick=saveRosterDraft;
