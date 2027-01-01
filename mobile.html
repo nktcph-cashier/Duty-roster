@@ -1390,7 +1390,7 @@ mobileSwapDialog.addEventListener('cancel',e=>{e.preventDefault();cancelMobileSw
 window.addEventListener('beforeunload',e=>{if(mobileSwapSaving||mobileSwapChanges().length){e.preventDefault();e.returnValue='';}});
 
 function render(){
- $('nav').innerHTML=(design===4?['ปฏิทิน','สัปดาห์','เวรรายคน']:['หน้าหลัก','ปฏิทิน','เวรรายคน']).map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon((design===4?['cal','logo','user']:['home','cal','user'])[i])}</span>${s}</button>`).join('')+ '<button type="button" id="mobileSwapOpen" onclick="openMobileSwap()"><span>'+icon('swap')+'</span>สลับเวร</button>'
+ $('nav').innerHTML=(design===4?['ปฏิทิน','สัปดาห์','เวรรายคน']:['หน้าหลัก','ปฏิทิน','เวรรายคน']).map((s,i)=>`<button class="${i===tab?'active':''}" onclick="go(${i})"><span>${icon((design===4?['cal','logo','user']:['home','cal','user'])[i])}</span>${s}</button>`).join('')
  if(!data)return
  if(tab===0&&design===2){view.innerHTML=home()
   fitNames();updateClock(Date.now());refreshArt();return}
