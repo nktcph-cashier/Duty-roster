@@ -87,6 +87,9 @@ select,.select{width:100%;border:1px solid #cbdfe1;border-radius:13px;background
 .month b{font-size:16px}
 .empty,.note{padding:18px;text-align:center;color:var(--sub);font-size:14px}
 .note{font-size:13px;padding:9px;background:#fff5de;color:#885510}
+.duty-holiday-note{display:block;border-radius:10px;margin:6px 0;padding:6px 10px;text-align:left;line-height:1.35}
+.day.duty-holiday b{color:#c43c49;text-decoration:underline;text-underline-offset:3px}
+[data-style="4"] .day.duty-holiday b{color:#ff9ca7}
 .stats{display:flex;margin:14px 0;padding:16px 0}
 .stats div{flex:1;text-align:center}.stats div+div{border-left:1px solid var(--line)}
 .stats b{display:block;font-size:21px;color:var(--teal)}
@@ -660,7 +663,7 @@ function rosterDay(d,dayLabel){
  const empty=rows(d).length?'ไม่มีเวรที่ระบุ':'ยังไม่มีตารางเวร'
  const calendarLink=dayLabel?`<button onclick="choose('${key(d)}',1)">ดูปฏิทิน ${icon('right',15)}</button>`:''
  return `<section class="roster-group">
- <div class="heading days-heading"><h2 class="duty-weekday">เวร${fmt(d,{weekday:'long'})}</h2>${calendarLink}</div>
+ <div class="heading days-heading"><h2 class="duty-weekday">เวร${fmt(d,{weekday:'long'})}</h2>${calendarLink}</div>${dutyHolidayNote(d)}
  <button class="roster-day" data-day="${key(d)}" onclick="dayDetails('${key(d)}')">${date}<span class="day-team">${team||'<small>'+empty+'</small>'}</span></button></section>`
 }
 function threeDays(){
@@ -668,8 +671,9 @@ function threeDays(){
  const days=dates.map((d,i)=>rosterDay(d,i===0?'พรุ่งนี้':'')).join('')
  return `<div class="days-ahead">${days}</div>`
 }
+function dutyHolidayNote(d){const h=dutyHolidayLabel(key(d),data);return h?'<span class="note duty-holiday-note">'+esc(h)+'</span>':'';}
 function home(){
- return dutyCard()+threeDays()
+ return dutyCard()+dutyHolidayNote(cardDay||defaultDay())+threeDays()
 }
 function agenda(){
  const start=step(selected,-selected.getDay()), end=step(start,6)
@@ -677,7 +681,7 @@ function agenda(){
  let result=`<div class="weekhead"><h2>เวรประจำสัปดาห์</h2><div class="flex"><button class="today" onclick="choose('${key(today)}')">วันนี้</button><button aria-label="สัปดาห์ก่อน" onclick="move(-1)">${icon('left',18)}</button><button aria-label="สัปดาห์ถัดไป" onclick="move(1)">${icon('right',18)}</button></div></div><div class="ribbon"><button onclick="go(design===4?0:1)">${icon('cal',17)} ${range} ${icon('down',15)}</button><small>แตะวันเพื่อดูเวร</small></div><div class="agenda">`
  for(let i=0;i<7;i++){
   const d=step(start,i), now=key(today)===key(d)
-  result+=`<button class="${now?'on':''}" onclick="dayDetails('${key(d)}')"><span class="stamp"><b>${pad(d.getDate())}</b>${now?'วันนี้':fmt(d,{weekday:'short'})}</span><span class="events">${entries(d).map(e=>{
+  result+=`<button class="${now?'on':''}" onclick="dayDetails('${key(d)}')"><span class="stamp"><b>${pad(d.getDate())}</b>${now?'วันนี้':fmt(d,{weekday:'short'})}</span><span class="events">${dutyHolidayNote(d)}${entries(d).map(e=>{
    const [label,time,color,symbol]=meta(e.code)
    return `<span class="event ${color}"><b>${esc(e.name)}</b><small>${icon(symbol,15)}<em>${esc(label)}</em>${time}</small></span>`
   }).join('')||'<small>'+(rows(d).length?'ไม่ระบุเวร':'ยังไม่มีตารางเวร')+'</small>'}</span><span class="arrow">${icon('right',16)}</span></button>`
@@ -712,7 +716,154 @@ function example(){
  }
  return db
 }
-const holiday2026={'01-01':'วันขึ้นปีใหม่','01-02':'วันหยุดพิเศษ','03-03':'วันมาฆบูชา','04-06':'วันจักรี','04-13':'วันสงกรานต์','04-14':'วันสงกรานต์','04-15':'วันสงกรานต์','05-04':'วันฉัตรมงคล','05-13':'วันพืชมงคล','05-31':'วันวิสาขบูชา','06-01':'ชดเชยวันวิสาขบูชา','06-03':'วันเฉลิมพระชนมพรรษาพระบรมราชินี','07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว','07-29':'วันอาสาฬหบูชา','07-30':'วันเข้าพรรษา','08-12':'วันแม่แห่งชาติ','10-13':'วันนวมินทรมหาราช','10-23':'วันปิยมหาราช','12-05':'วันชาติและวันพ่อแห่งชาติ','12-07':'ชดเชยวันชาติและวันพ่อแห่งชาติ','12-10':'วันรัฐธรรมนูญ','12-16':'วันหยุดราชการกรณีพิเศษ','12-31':'วันสิ้นปี'};
+const GOV_HOLIDAYS={
+ '2026-01-01':'วันขึ้นปีใหม่','2026-01-02':'วันหยุดเพิ่มเติมปีใหม่',
+ '2026-03-03':'วันมาฆบูชา','2026-04-06':'วันจักรี',
+ '2026-04-13':'วันสงกรานต์','2026-04-14':'วันสงกรานต์','2026-04-15':'วันสงกรานต์',
+ '2026-05-04':'วันฉัตรมงคล','2026-05-13':'วันพืชมงคล','2026-05-31':'วันวิสาขบูชา',
+ '2026-06-01':'วันหยุดชดเชยวันวิสาขบูชา','2026-06-03':'วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา',
+ '2026-07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',
+ '2026-07-29':'วันอาสาฬหบูชา','2026-07-30':'วันเข้าพรรษา',
+ '2026-08-12':'วันแม่แห่งชาติ','2026-10-13':'วันนวมินทรมหาราช',
+ '2026-10-23':'วันปิยมหาราช','2026-12-05':'วันพ่อแห่งชาติ','2026-12-07':'วันหยุดชดเชยวันพ่อแห่งชาติ',
+ '2026-12-10':'วันรัฐธรรมนูญ','2026-12-31':'วันสิ้นปี',
+ // ปฏิทินราชการ พ.ศ. 2570 (เบื้องต้น)
+ '2027-01-01':'วันขึ้นปีใหม่',
+ '2027-02-21':'วันมาฆบูชา',
+ '2027-02-22':'วันหยุดชดเชยวันมาฆบูชา',
+ '2027-04-06':'วันจักรี',
+ '2027-04-13':'วันสงกรานต์',
+ '2027-04-14':'วันสงกรานต์',
+ '2027-04-15':'วันสงกรานต์',
+ '2027-05-04':'วันฉัตรมงคล',
+ '2027-05-10':'วันพืชมงคล (รอยืนยัน)',
+ '2027-05-20':'วันวิสาขบูชา',
+ '2027-06-03':'วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา',
+ '2027-07-18':'วันอาสาฬหบูชา',
+ '2027-07-19':'วันเข้าพรรษา',
+ '2027-07-20':'วันหยุดชดเชยวันอาสาฬหบูชา (รอยืนยัน)',
+ '2027-07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',
+ '2027-08-12':'วันแม่แห่งชาติ',
+ '2027-10-13':'วันนวมินทรมหาราช',
+ '2027-10-23':'วันปิยมหาราช',
+ '2027-10-25':'วันหยุดชดเชยวันปิยมหาราช',
+ '2027-12-05':'วันพ่อแห่งชาติ',
+ '2027-12-06':'วันหยุดชดเชยวันพ่อแห่งชาติ',
+ '2027-12-10':'วันรัฐธรรมนูญ',
+ '2027-12-31':'วันสิ้นปี'
+};
+// วันหยุดพิเศษที่กำหนดสำหรับระบบใบสรุปการนำส่งเงิน
+const SPECIAL_HOLIDAYS={
+ '2026-12-16':'วันหยุดพิเศษ'
+};
+// NKTCPH shared read-only AUTO-HOLIDAY-SYNC v1.0 — ใส่ URL ของ GAS Web app ที่ลงท้าย /exec เท่านั้น
+// ส่ง URL ให้ผู้พัฒนาเชื่อมต่อได้; หากว่างจะใช้ปฏิทินสำรองโดยไม่เรียกเครือข่าย
+const HOLIDAY_API_URL='https://script.google.com/macros/s/AKfycbwJsWWMrslujsoTGejE7n5nt726luG_jEO3xtY_pQ0qiLmtJK_y_rxOy7USA2igeFtk/exec';
+const HOLIDAY_CACHE_KEY='nktcph-holidays-v1';
+const HOLIDAY_SYNC_INTERVAL=15*60*1000;
+const HOLIDAY_WEB_FIXED={
+ '01-01':'วันขึ้นปีใหม่','04-06':'วันจักรี','04-13':'วันสงกรานต์',
+ '04-14':'วันสงกรานต์','04-15':'วันสงกรานต์','05-04':'วันฉัตรมงคล',
+ '06-03':'วันเฉลิมพระชนมพรรษาสมเด็จพระนางเจ้าสุทิดา',
+ '07-28':'วันเฉลิมพระชนมพรรษาพระบาทสมเด็จพระเจ้าอยู่หัว',
+ '08-12':'วันแม่แห่งชาติ','10-13':'วันนวมินทรมหาราช','10-23':'วันปิยมหาราช',
+ '12-05':'วันพ่อแห่งชาติ','12-10':'วันรัฐธรรมนูญ','12-31':'วันสิ้นปี'
+};
+let holidayRemote=Object.create(null),holidayYearsMeta=Object.create(null),holidaySyncState='fallback';
+let holidaySyncInFlight=null,holidayLastRequest=0,holidayCacheReadAt=null;
+const holidayConfigured=()=>/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(HOLIDAY_API_URL);
+function holidayValidIso(s){
+ if(typeof s!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;
+ const d=new Date(s+'T00:00:00Z');return Number.isFinite(d.getTime())&&d.toISOString().slice(0,10)===s;
+}
+function holidaySafeLabel(value){return typeof value==='string'?value.replace(/[\x00-\x1F\x7F]/g,' ').replace(/\s+/g,' ').trim().slice(0,180):''}
+function holidayApplyPayload(payload){
+ if(!payload||payload.schema!=='NKTCPH_HOLIDAYS_V1'||!Array.isArray(payload.records)||
+     payload.records.length>300||!payload.years||typeof payload.years!=='object')throw Error('invalid holiday payload');
+ const nextMap=Object.create(null),nextYears=Object.create(null);
+ for(const key of Object.keys(payload.years)){
+  const m=payload.years[key];
+  if(!/^\d{4}$/.test(key)||!m||typeof m.pending!=='boolean'||!['PASS','HOLD','WAIT'].includes(m.feedStatus))continue;
+  nextYears[key]={pending:m.pending,feedStatus:m.feedStatus,dmhStatus:m.dmhStatus,
+   sourceChecked:holidayValidIso(m.sourceChecked)?m.sourceChecked:null,
+   lastSuccessAt:typeof m.lastSuccessAt==='string'&&Number.isFinite(Date.parse(m.lastSuccessAt))?m.lastSuccessAt:null};
+ }
+ if(!Object.keys(nextYears).length)throw Error('invalid holiday years');
+ for(const r of payload.records){
+  if(!r||!holidayValidIso(r.date)||!nextYears[r.date.slice(0,4)]||r.status!=='confirmed'||
+    !['government','substitute','special','override_holiday','override_workday'].includes(r.kind))continue;
+  const name=holidaySafeLabel(r.name);if(!name)continue;
+  nextMap[r.date]={name,kind:r.kind};
+ }
+ if(payload.records.length&&!Object.keys(nextMap).length)throw Error('no usable holiday records');
+ // All years from a valid API response are replaced together. A failed request
+ // does not clear the last successful snapshot. No roster data is touched.
+ holidayRemote=nextMap;holidayYearsMeta=nextYears;
+}
+try{
+ const cached=JSON.parse(localStorage.getItem(HOLIDAY_CACHE_KEY)||'null');
+ if(cached&&cached.payload){holidayApplyPayload(cached.payload);holidayCacheReadAt=cached.receivedAt||null;holidaySyncState='cached'}
+}catch(e){}
+function holidayOfficialName(date){
+ const remote=holidayRemote[date], local=GOV_HOLIDAYS[date], special=SPECIAL_HOLIDAYS[date];
+ if(remote?.kind==='override_workday')return '';
+ if(remote?.kind==='override_holiday'||remote?.kind==='special')return remote.name;
+ if(special)return special;
+ // Preserve the established official labels (e.g. 19 July Khao Phansa),
+ // unless a confirmed record resolves a previously tentative day.
+ if(local&&!local.includes('รอยืนยัน'))return local;
+ if(remote?.name)return remote.name;
+ if(local)return local;
+ // Fixed annual holidays remain available offline on rollover from year 2571.
+ if(Number(date.slice(0,4))>=2028)return HOLIDAY_WEB_FIXED[date.slice(5)]||'';
+ return '';
+}
+
+function dutyHolidayLabel(date,roster){
+ const manual=roster?.holidays?.[date];
+ if(manual!=null)return String(manual);
+ const official=holidayOfficialName(date);
+ if(holidayRemote[date]?.kind==='override_workday')return '';
+ if(official)return official;
+ // Retain explicitly imported calendars; do not revive old bank-only API dates.
+ return roster?.importedHolidays?.[date]??(Number(date.slice(0,4))<2026?roster?.syncedHolidays?.[date]:null)??'';
+}
+function dutyHolidayStatus(year){
+ const y=String(year),m=holidayYearsMeta[y];
+ const stale=m?.sourceChecked&&Date.now()-Date.parse(m.sourceChecked+'T00:00:00+07:00')>35*86400000;
+ const state=holidaySyncState==='loading'?'กำลังตรวจสอบ GAS…':
+  holidaySyncState==='live'?'GAS: เชื่อมต่อแล้ว':
+  holidaySyncState==='cached'?'ใช้ข้อมูล GAS ที่เก็บไว้':'ใช้ปฏิทินสำรอง';
+ return state+' • ปี '+(Number(y)+543)+(m?.pending?' • รายการทั้งปียังรอยืนยัน':'')+
+  (m&&m.feedStatus!=='PASS'?' • รอตรวจแหล่งข้อมูล':'')+
+  (stale?' • แหล่งข้อมูลอาจยังไม่ล่าสุด':'')+
+  (m?.sourceChecked?' • ตรวจแหล่งล่าสุด '+m.sourceChecked:'')+
+  (!m?' • ยังไม่มีข้อมูลออนไลน์ครบปีนี้':'');
+}
+async function dutyHolidayRefresh(force=false){
+ if(holidaySyncInFlight)return holidaySyncInFlight;
+ if(!force&&Date.now()-holidayLastRequest<HOLIDAY_SYNC_INTERVAL)return false;
+ holidayLastRequest=Date.now();
+ holidaySyncState='loading';
+ holidaySyncInFlight=(async()=>{
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+   const response=await fetch(HOLIDAY_API_URL,{cache:'no-store',credentials:'omit',signal:controller.signal,redirect:'follow'});
+   if(!response.ok)throw Error('HTTP '+response.status);
+   const payload=await response.json();
+   holidayApplyPayload(payload);
+   holidayCacheReadAt=new Date().toISOString();
+   holidaySyncState='live';
+   try{localStorage.setItem(HOLIDAY_CACHE_KEY,JSON.stringify({receivedAt:holidayCacheReadAt,payload}));}catch(e){}
+   return true;
+  }catch(e){
+   holidaySyncState=holidayCacheReadAt?'cached':'fallback';
+   return false;
+  }finally{clearTimeout(timeout);}
+ })();
+ try{return await holidaySyncInFlight;}finally{holidaySyncInFlight=null;}
+}
+
 const rows=d=>data.months[month(d)]||[]
 function staffKey(name){return String(name??'').normalize('NFC').trim().replace(/\s+/g,' ')}
 function staff(d){
@@ -859,7 +1010,8 @@ function pick(){
  show('เลือกเดือน',months.map(m=>`<button class="row" onclick="choose('${m}-01')">${fmt(new Date(m+'-01T12:00:00'),{month:'long',year:'numeric'})}${month(selected)===m?' ✓':''}</button>`).join(''))
 }
 function day(d,week){
- return `<button class="day ${key(d)===key(today)?'now':''}" ${key(d)===key(selected)?'aria-current="date"':''} onclick="choose('${key(d)}')" aria-label="${dateText(d)}">${week?weekdays[d.getDay()]:''}<b>${d.getDate()}</b>${design===4?stripes(d):'<i class="dot '+(entries(d).length?'':'blank')+'"></i>'}</button>`
+ const h=dutyHolidayLabel(key(d),data)
+ return `<button class="day ${key(d)===key(today)?'now':''}${h?' duty-holiday':''}" ${key(d)===key(selected)?'aria-current="date"':''} onclick="choose('${key(d)}')" aria-label="${esc(dateText(d)+(h?' • '+h:''))}" title="${esc(h)}">${week?weekdays[d.getDay()]:''}<b>${d.getDate()}</b>${design===4?stripes(d):'<i class="dot '+(entries(d).length?'':'blank')+'"></i>'}</button>`
 }
 function calendar(){
  const start=first(selected)
@@ -869,7 +1021,7 @@ function calendar(){
 }
 function hero(plain=false,d=selected){
  const k=key(d), all=entries(d)
- const holiday=data.holidays?.[k]??(k.startsWith('2026-')?holiday2026[k.slice(5)]:null)??data.importedHolidays?.[k]??data.syncedHolidays?.[k]
+ const holiday=dutyHolidayLabel(k,data)
  const codes=[...new Set(all.map(e=>e.code))]
  let content=codes.map(c=>{
   const [title,time,color,symbol]=meta(c)
@@ -947,7 +1099,7 @@ function decode(v){if(!v||!Number.isInteger(v.rev)||v.rev<1||typeof v.payload!==
   db.ref('.info/connected').on('value',s=>{online=!!s.val();update()})
   db.ref('financeRoster/v1').on('value',s=>{
    clearTimeout(timeout)
-   try{data=decode(s.val());update();render()}catch{fail()}
+   try{data=decode(s.val());update();render();mobileHolidaySync()}catch{fail()}
   },fail)
  }catch{clearTimeout(timeout);fail()}
 }
@@ -975,5 +1127,17 @@ document.addEventListener('visibilitychange',()=>checkWeather())
 setInterval(tick,1000)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()})
 window.addEventListener('pageshow',tick)
+let mobileHolidayBusy=false;
+async function mobileHolidaySync(){
+ if(!data||data.autoHoliday===false||mobileHolidayBusy||Date.now()-holidayLastRequest<HOLIDAY_SYNC_INTERVAL)return;
+ mobileHolidayBusy=true;
+ try{await dutyHolidayRefresh();if(data)render();}finally{mobileHolidayBusy=false;}
+}
+mobileHolidaySync();
+setInterval(()=>{if(!document.hidden)mobileHolidaySync();},HOLIDAY_SYNC_INTERVAL);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)mobileHolidaySync();});
+window.addEventListener('pageshow',mobileHolidaySync);
+window.addEventListener('focus',mobileHolidaySync);
+
 </script>
 </html>
