@@ -1319,9 +1319,9 @@ function unifiedPlan(rows,types,a,b,sa,sb){
  const cells=new Map();
  const cell=(i,d)=>{const k=i+':'+d;if(!cells.has(k))cells.set(k,{i,d,v:mask(rows[i].days[d])});return cells.get(k);};
  const A=cell(a.i,a.d),B=cell(b.i,b.d),C=cell(b.i,a.d),D=cell(a.i,b.d);
- if([A,B,C,D].some(c=>c.v<0 && (c===A||c===C||sb)))return {error:'มีวันลา/OFF หรือประเภทเวรที่ไม่รองรับ'};
+ if([A,C,...(sb?[B,D]:[])].some(c=>c.v<0))return {error:'มีวันลา/OFF หรือประเภทเวรที่ไม่รองรับ'};
  if(!sa||(A.v&sa)!==sa||(sb&&(B.v&sb)!==sb))return {error:'เลือกช่วงเวรที่มีอยู่จริง'};
- if(!sb&&a.d!==b.d)return {error:'กรณีรับเวรอย่างเดียว ให้เลือกวันเดียวกัน'};
+ 
  A.v&=~sa;if(sb)B.v&=~sb;
  if((C.v&sa)||(sb&&(D.v&sb)))return {error:'ช่วงเวรซ้ำกับเวรเดิม'};
  C.v|=sa;if(sb)D.v|=sb;
@@ -1363,7 +1363,7 @@ async function saveMobileSwap(){
  if(demo){
   data.months[draft.month]=mobileClone(draft.rows);mobileSwap=null;closeMobileSwapCard();render();$('#status').textContent='บันทึกตัวอย่างแล้ว • ไม่ได้ส่ง Firebase';return true;
  }
- if(!confirm('ยืนยันบันทึกการสลับเวร '+changes.length+' ช่องลง Firebase ใช่หรือไม่?'))return false;
+ 
  if(!mobileSwapCanEdit())return false;
  mobileSwapSaving=true;draft.error='';updateMobileSwapUI();
  try{
@@ -1382,7 +1382,7 @@ $('#mobileSwapStaff').onchange=e=>chooseMobileSwapStaff(e.target.value);
 $('#mobileSwapSlot1').onclick=()=>selectMobileSwapSlot(0);
 $('#mobileSwapSlot2').onclick=()=>selectMobileSwapSlot(1);
 $('#mobileSwapReset').onclick=()=>{if(mobileSwapCanEdit()){mobileSwap.picks=[null,null];mobileSwap.slot=0;mobileSwap.error='';drawMobileSwap();}};
-$('#mobileSwapApply').onclick=applyMobileSwap;
+$('#mobileSwapApply').onclick=()=>{if(applyMobileSwap())saveMobileSwap();};
 $('#uShift1').onchange=updateMobileSwapUI;$('#uShift2').onchange=updateMobileSwapUI;
 $('#mobileSwapSave').onclick=saveMobileSwap;
 $('#mobileSwapCancel').onclick=cancelMobileSwap;

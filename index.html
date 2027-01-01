@@ -845,7 +845,7 @@ function updateRosterModeUI(){
  $('rosterDraftMode').textContent=mode==='swap'?'กำลังสลับเวร':mode==='leave'?'กำหนดวันลา / OFF':'กำลังจัดเวร';
  $('rosterDraftStatus').textContent=draftStatus();
  const picks=rosterDraft.picks;
- $('rosterSave').disabled=!valid||rosterCloudBusy()||(ready&&!online)||(mode==='swap'&&picks.some(Boolean));
+ $('rosterSave').disabled=!valid||blocked||!!remote||(mode==='swap'&&picks.some(Boolean));
  if(mode==='swap')updateSwapCalendarControls();
 }
 function beginRosterDraft(mode){
@@ -855,7 +855,7 @@ function beginRosterDraft(mode){
   if(rosterDraft.picks.some(Boolean)&&!confirm('ยกเลิกการเลือกช่องสลับเวรที่ยังไม่ได้ยืนยัน ใช่หรือไม่?'))return;
   rosterDraft.mode=mode;rosterDraft.picks=[null,null];rosterDraft.swapStaff=[null,null];rosterDraft.lastSwap='';render();return;
  }
- if(rosterCloudBusy()){alert('ข้อมูล Cloud ยังซิงค์ไม่เสร็จ กรุณารอหรือโหลดข้อมูลล่าสุดก่อนจัดเวร');return;}
+ if(blocked||remote){alert('มีข้อมูลใหม่จาก Cloud กรุณาโหลดข้อมูลล่าสุดก่อนจัดเวร');return;}
  const base=clone(data.months[current]||[]);
  if(!base.length){alert('ยังไม่มีรายชื่อเจ้าหน้าที่ในเดือนนี้ กรุณาเพิ่มรายชื่อในตั้งค่า');return;}
  rosterDraft={month:current,base,rows:clone(base),mode,picks:[null,null],swapStaff:[null,null],lastSwap:'',baseRevision:revision,baseTypes:JSON.stringify(data.types),newTypes:[]};
@@ -893,7 +893,7 @@ function updateSwapCalendarControls(){
  if(!dialog.open||rosterDraft?.mode!=='swap')return;
  const valid=rosterDraftValid(),picks=rosterDraft.picks,[a,b]=picks;
  $('swapCalendarStatus').textContent=draftStatus();
- $('swapCalendarSave').disabled=!valid||rosterCloudBusy()||(ready&&!online)||picks.some(Boolean);
+ $('swapCalendarSave').disabled=!valid||blocked||!!remote||picks.some(Boolean);
  $('swapApply').disabled=!valid||!a||!b||swapSame(a,b);
  $('swapReset').disabled=!picks.some(Boolean);
  for(let slot=0;slot<2;slot++){
@@ -974,9 +974,9 @@ function unifiedPlan(rows,types,a,b,sa,sb){
  const cells=new Map();
  const cell=(i,d)=>{const k=i+':'+d;if(!cells.has(k))cells.set(k,{i,d,v:mask(rows[i].days[d])});return cells.get(k);};
  const A=cell(a.i,a.d),B=cell(b.i,b.d),C=cell(b.i,a.d),D=cell(a.i,b.d);
- if([A,B,C,D].some(c=>c.v<0 && (c===A||c===C||sb)))return {error:'มีวันลา/OFF หรือประเภทเวรที่ไม่รองรับ'};
+ if([A,C,...(sb?[B,D]:[])].some(c=>c.v<0))return {error:'มีวันลา/OFF หรือประเภทเวรที่ไม่รองรับ'};
  if(!sa||(A.v&sa)!==sa||(sb&&(B.v&sb)!==sb))return {error:'เลือกช่วงเวรที่มีอยู่จริง'};
- if(!sb&&a.d!==b.d)return {error:'กรณีรับเวรอย่างเดียว ให้เลือกวันเดียวกัน'};
+ 
  A.v&=~sa;if(sb)B.v&=~sb;
  if((C.v&sa)||(sb&&(D.v&sb)))return {error:'ช่วงเวรซ้ำกับเวรเดิม'};
  C.v|=sa;if(sb)D.v|=sb;
@@ -985,7 +985,7 @@ function unifiedPlan(rows,types,a,b,sa,sb){
 }
 function currentUnifiedPlan(){return unifiedPlan(rosterDraft.rows,rosterTypes(),...rosterDraft.picks,Number($('uShift1').value),Number($('uShift2').value));}
 function applyRosterSwap(){
- if(!rosterDraft?.mode==='swap'&&rosterDraftValid())return false;
+ if(rosterDraft?.mode!=='swap'||!rosterDraftValid())return false;
  const plan=currentUnifiedPlan();if(plan.error){alert(plan.error);return false;}
  for(const c of plan.changes){const days=rosterDraft.rows[c.i].days;if(c.value===null)delete days[c.d];else days[c.d]=c.value;}
  rosterDraft.picks=[null,null];rosterDraft.lastSwap='สลับเวรแล้ว • กดบันทึกเวร';render();drawSwapCalendars();return true;
@@ -1004,7 +1004,7 @@ function saveRosterDraft(){
  if(!draft||!rosterDraftValid())return false;
  if(draft.mode==='swap'&&draft.picks.some(Boolean)){alert('กรุณายืนยันสลับเวรหรือล้างช่องที่เลือกก่อนบันทึก');return false;}
  if(!draftChangedCount(draft)){finishRosterDraft();return true;}
- if(rosterCloudBusy()||(ready&&!online)||revision!==draft.baseRevision||JSON.stringify(data.months[draft.month]||[])!==JSON.stringify(draft.base)||JSON.stringify(data.types)!==draft.baseTypes){
+ if(blocked||remote||JSON.stringify(data.months[draft.month]||[])!==JSON.stringify(draft.base)||JSON.stringify(data.types)!==draft.baseTypes){
   alert('ข้อมูล Cloud เปลี่ยนแปลงหรือไม่พร้อมบันทึก • ยังไม่ได้บันทึกแบบร่าง กรุณาตรวจสอบก่อน');return false;
  }
  // Only the explicit save commits the draft. The original change() preserves the historical lock,
@@ -1029,7 +1029,7 @@ $('rosterSave').onclick=saveRosterDraft;
 $('rosterCancel').onclick=cancelRosterDraft;
 $('swapStaff1').onchange=e=>changeSwapStaff(0,e.target.value);
 $('swapStaff2').onchange=e=>changeSwapStaff(1,e.target.value);
-$('swapApply').onclick=applyRosterSwap;
+$('swapApply').onclick=()=>{if(applyRosterSwap())saveRosterDraft();};
 $('uShift1').onchange=updateSwapCalendarControls;$('uShift2').onchange=updateSwapCalendarControls;
 $('swapReset').onclick=()=>{if(rosterDraft?.mode==='swap'){rosterDraft.picks=[null,null];render();drawSwapCalendars();}};
 $('swapCalendarCancel').onclick=cancelRosterDraft;
@@ -1062,7 +1062,7 @@ function connectPresence(user,token){
 
 function updateCloudBadge(){const ok=online&&ready&&!blocked&&!dirty&&!writing&&!remote;const b=$('cloudBadge');b.dataset.ok=String(ok);b.textContent=ok?'เชื่อมต่อข้อมูลสำเร็จ':online&&ready&&!blocked?'กำลังซิงค์ข้อมูล…':'ยังไม่ยืนยันการเชื่อมต่อข้อมูล';if(ok)$('cloudPanel').hidden=true;}
 function msg(t){$('cloudStatus').textContent=t;updateCloudBadge();if(/ไม่สำเร็จ|ฐานข้อมูลยังว่าง|ไม่เขียนทับ|กดโหลด Cloud ใหม่|ไม่ถูกต้อง/.test(t))$('cloudPanel').hidden=false;}
-setInterval(updateCloudBadge,500);
+setInterval(()=>{updateCloudBadge();if(rosterDraft)updateRosterModeUI();},500);
 const lock=v=>{const main=document.querySelector('main'),bar=main.firstElementChild;main.inert=false;for(const child of main.children){if(child!==bar)child.inert=v;}for(const child of bar.children){child.inert=v;}};
 function decode(v){if(!v||!Number.isInteger(v.rev)||v.rev<1||typeof v.payload!=='string')throw Error('รูปแบบข้อมูล Cloud ไม่ถูกต้อง');let x=JSON.parse(v.payload);if(!Array.isArray(x.types)||!x.months||!Object.values(x.months).every(r=>Array.isArray(r)&&r.every(p=>typeof p.name==='string'&&Number.isFinite(p.rate)&&p.days)))throw Error('ข้อมูลตารางไม่ถูกต้อง');return x;}
 function applyRemote(v){let x=decode(v);data=x;revision=v.rev;history=[];dirty=false;blocked=false;remote=null;localSave();render();$('status').textContent='ข้อมูลจาก Firebase • รุ่น '+revision;msg('ซิงค์แล้ว • รุ่น '+revision);}
